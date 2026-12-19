@@ -1,0 +1,143 @@
+# Construction Marketplace
+
+A **Pakistan-first construction marketplace** that connects customers with professional
+builders/construction providers and enables in-platform chat and online meetings.
+
+> **Scope:** The platform only facilitates discovery, chat, and meetings. It does **not**
+> execute construction work, manage on-site work, procure materials, hire labour, or
+> administer construction contracts.
+
+- **Initial market:** Pakistan (PKR, Asia/Karachi, English + Urdu-ready UI with RTL).
+- **Roles:** Customer, Builder/Provider, Platform Admin.
+- **Revenue model:** not finalized — pricing/charging rules live in configuration
+  (`payment_policies`, `platform_settings`), never hardcoded.
+
+## Repository layout
+
+```
+apps/
+  web/       Next.js (App Router) + Tailwind + shared UI (@cm/ui), i18n (en/ur)
+  api/       NestJS modular monolith (REST + session auth + RBAC, adapters)
+  worker/    BullMQ background worker scaffold (jobs arrive in Phase 3)
+packages/
+  database/  Prisma schema (portable PG/MySQL), seed, client export
+  shared/    roles, constants, meeting state machine
+  validation/ Zod schemas shared by web and api
+  ui/        shared shadcn-style components
+  config/    tsconfig / eslint / prettier presets + dependency rules
+  moderation/ (Phase 3)
+infrastructure/
+  docker/    docker-compose (Postgres, Redis, MinIO; MySQL behind a profile)
+  env/       per-service .env.example files
+  ci/        GitHub Actions workflows (Phase 5)
+docs/architecture/  ADRs, open decisions, phase notes
+```
+
+## Prerequisites
+
+- Node LTS (`.nvmrc` pins Node 24; `engines` requires `>=22`)
+- pnpm 10 (`packageManager` is pinned)
+- Docker (for Postgres, Redis, MinIO)
+
+## Quick start
+
+```bash
+# 1. Install dependencies
+pnpm install
+
+# 2. Start infrastructure (Postgres + Redis + MinIO)
+docker compose -f infrastructure/docker/docker-compose.yml up -d
+
+# 3. Configure environment
+cp .env.example .env
+
+# 4. Generate Prisma client, push schema, seed sample cities & specialties
+pnpm db:generate
+pnpm db:push
+pnpm db:seed
+
+# 5. Create an admin user (optional)
+pnpm --filter @cm/api create-admin admin@example.com Password123 "Platform Admin"
+
+# 6. Run everything (web: 3000, api: 4000)
+pnpm dev
+```
+
+Health check: `GET http://localhost:4000/health`.
+
+## Root scripts
+
+| Command                                                 | Description                                                |
+| ------------------------------------------------------- | ---------------------------------------------------------- |
+| `pnpm dev`                                              | Run all apps in dev mode (Turborepo)                       |
+| `pnpm build`                                            | Build packages and apps                                    |
+| `pnpm lint`                                             | ESLint across the workspace (enforces dependency rules)    |
+| `pnpm typecheck`                                        | TypeScript strict typecheck                                |
+| `pnpm test`                                             | Unit tests (state machine, validation, crypto, formatting) |
+| `pnpm format` / `format:check`                          | Prettier                                                   |
+| `pnpm db:generate`                                      | `prisma generate`                                          |
+| `pnpm db:push` / `db:migrate` / `db:seed` / `db:studio` | Database workflows (use root `.env`)                       |
+
+## Switching PostgreSQL ↔ MySQL
+
+Prisma's `provider` is static, so a small script rewrites it:
+
+```bash
+node packages/database/scripts/set-provider.mjs mysql
+# then update DATABASE_URL to mysql://cm:cm@localhost:3306/construction_marketplace
+docker compose -f infrastructure/docker/docker-compose.yml --profile mysql up -d db-mysql
+```
+
+The schema avoids native enums, `Json` columns, and engine-specific features. See
+[ADR-0002](docs/architecture/adr-0002-portable-prisma.md).
+
+## API surface (Phase 1)
+
+Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session tokens
+(stored hashed in the DB; send `Authorization: Bearer <token>`).
+
+| Method      | Path                                                    | Access                             |
+| ----------- | ------------------------------------------------------- | ---------------------------------- |
+| GET         | `/health`                                               | Public                             |
+| POST        | `/auth/signup`                                          | Public (role: CUSTOMER or BUILDER) |
+| POST        | `/auth/login`                                           | Public                             |
+| POST        | `/auth/logout`                                          | Authenticated                      |
+| GET         | `/auth/me`                                              | Authenticated                      |
+| POST        | `/auth/password/forgot`                                 | Public (enumeration-safe)          |
+| POST        | `/auth/password/reset`                                  | Public                             |
+| GET / PATCH | `/users/me`                                             | Authenticated                      |
+| PATCH       | `/users/me/settings`                                    | Authenticated                      |
+| POST / GET  | `/organizations`                                        | Authenticated                      |
+| GET / PATCH | `/organizations/:id`                                    | Org member (update: OWNER/ADMIN)   |
+| POST        | `/organizations/:id/members`                            | Org OWNER/ADMIN                    |
+| DELETE      | `/organizations/:id/members/:userId`                    | Org OWNER/ADMIN                    |
+| GET         | `/admin/users`, `/admin/users/:id`, `/admin/audit-logs` | ADMIN (audit-logged)               |
+| PATCH       | `/admin/users/:id/status`                               | ADMIN (audit-logged)               |
+
+## Adapters (no provider hardcoded)
+
+Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:
+
+- `PaymentGateway` → `MockPaymentGateway` (signed-webhook stub, idempotency key)
+- `VideoProvider` → `MockVideoProvider`
+- `IdentityVerifier` → `ManualReviewVerifier` (no free NADRA API assumed)
+- `StorageProvider` → `InMemoryStorageProvider` (S3/MinIO adapter next)
+- `EmailPushProvider` → `MockEmailPushProvider` (logs email to console, incl. reset link)
+
+## Documentation
+
+- [Architecture index](docs/architecture/README.md)
+- [ADR-0001 Modular monolith](docs/architecture/adr-0001-modular-monolith.md)
+- [ADR-0002 Portable Prisma](docs/architecture/adr-0002-portable-prisma.md)
+- [ADR-0003 Adapters](docs/architecture/adr-0003-adapter-pattern.md)
+- [Phase 1 notes](docs/architecture/phase-1-foundation.md)
+- [Open decisions](docs/architecture/open-decisions.md)
+
+## Phase status
+
+- [x] Phase 0 — Workspace setup
+- [x] Phase 1 — Foundation
+- [ ] Phase 2 — Marketplace (portfolio, discovery, reviews)
+- [ ] Phase 3 — Communication (messaging, moderation, meetings, worker)
+- [ ] Phase 4 — Trust & payments
+- [ ] Phase 5 — Launch readiness

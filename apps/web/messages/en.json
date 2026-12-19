@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "discover": "Find builders",
+    "dashboard": "Dashboard",
+    "messages": "Messages",
+    "meetings": "Meetings",
+    "profile": "Profile",
+    "admin": "Admin",
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "home": {
+    "eyebrow": "Pakistan-first construction marketplace",
+    "title": "Find the right builder for your next project",
+    "subtitle": "Compare verified construction firms by city, specialty and portfolio. Chat in-platform and book online meetings before you commit.",
+    "ctaPrimary": "Discover builders",
+    "ctaSecondary": "List your firm",
+    "howItWorks": "How it works",
+    "step1Title": "Search",
+    "step1Body": "Browse builders by city, area and specialization.",
+    "step2Title": "Chat",
+    "step2Body": "Message providers safely inside the platform.",
+    "step3Title": "Meet",
+    "step3Body": "Schedule an online meeting to discuss your project.",
+    "disclaimerTitle": "What this platform does",
+    "disclaimerBody": "This platform only helps customers discover builders, chat, and schedule meetings. It does not execute construction work, manage on-site activity, procure materials, hire labour, or administer construction contracts."
+  },
+  "pages": {
+    "discoverBuilders": "Find builders",
+    "builderProfile": "Builder profile",
+    "customerDashboard": "Customer dashboard",
+    "inquiries": "Inquiries",
+    "messages": "Messages",
+    "meetings": "Meetings",
+    "builderProfileManagement": "Builder profile",
+    "portfolio": "Portfolio",
+    "team": "Team",
+    "verification": "Verification",
+    "builderMeetings": "Builder meetings",
+    "reports": "Reports",
+    "adminVerification": "Verification cases",
+    "adminSettings": "Platform settings"
+  },
+  "placeholder": {
+    "comingSoon": "This screen is scaffolded and will be implemented in a later phase.",
+    "body": "Navigation, layout, authentication guards and API wiring are ready for the next phase of work."
+  }
+}

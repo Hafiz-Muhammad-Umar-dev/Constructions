@@ -1,0 +1,30 @@
+{
+  "name": "@cm/config",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "eslint",
+    "tsconfig",
+    "prettier"
+  ],
+  "exports": {
+    "./eslint/base": "./eslint/base.mjs",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/lib.json": "./tsconfig/lib.json",
+    "./tsconfig/nest.json": "./tsconfig/nest.json",
+    "./tsconfig/next.json": "./tsconfig/next.json",
+    "./prettier": "./prettier/index.cjs"
+  },
+  "scripts": {
+    "lint": "echo \"@cm/config: no lint\"",
+    "typecheck": "echo \"@cm/config: no typecheck\"",
+    "test": "echo \"@cm/config: no tests\"",
+    "build": "echo \"@cm/config: no build\""
+  },
+  "dependencies": {
+    "@eslint/js": "^9.10.0",
+    "eslint": "^9.10.0",
+    "globals": "^15.9.0",
+    "typescript-eslint": "^8.5.0"
+  }
+}

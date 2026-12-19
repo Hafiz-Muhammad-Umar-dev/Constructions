@@ -1,0 +1,5 @@
+export const PAYMENT_GATEWAY = Symbol('PAYMENT_GATEWAY');
+export const VIDEO_PROVIDER = Symbol('VIDEO_PROVIDER');
+export const IDENTITY_VERIFIER = Symbol('IDENTITY_VERIFIER');
+export const STORAGE_PROVIDER = Symbol('STORAGE_PROVIDER');
+export const EMAIL_PUSH_PROVIDER = Symbol('EMAIL_PUSH_PROVIDER');

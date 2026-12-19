@@ -1,0 +1,87 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cm
+      POSTGRES_PASSWORD: cm
+      POSTGRES_DB: construction_marketplace
+    ports:
+      - '5432:5432'
+    volumes:
+      - cm-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cm -d construction_marketplace']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional MySQL alternative (documented for switching, not started by default).
+  # Start with: docker compose --profile mysql up -d db-mysql
+  db-mysql:
+    image: mysql:8.4
+    container_name: cm-db-mysql
+    restart: unless-stopped
+    profiles: ['mysql']
+    environment:
+      MYSQL_USER: cm
+      MYSQL_PASSWORD: cm
+      MYSQL_DATABASE: construction_marketplace
+      MYSQL_ROOT_PASSWORD: cm-root
+    ports:
+      - '3306:3306'
+    volumes:
+      - cm-mysql-data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: cm-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - cm-redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: cm-minio
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - cm-minio-data:/data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: cm-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      mc mb --ignore-existing local/construction-marketplace &&
+      echo 'MinIO bucket ready';
+      "
+
+volumes:
+  cm-db-data:
+  cm-mysql-data:
+  cm-redis-data:
+  cm-minio-data:
