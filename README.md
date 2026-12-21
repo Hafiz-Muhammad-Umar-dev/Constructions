@@ -134,6 +134,19 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 | PATCH        | `/reviews/:id`                                                                    | Review author                                                                                 |
 | DELETE       | `/reviews/:id`                                                                    | Review author or ADMIN                                                                        |
 
+## Messaging & moderation API (Phase 3 — in progress)
+
+| Method       | Path                                      | Access                                   |
+| ------------ | ----------------------------------------- | ---------------------------------------- |
+| GET / POST   | `/conversations`                          | Authenticated                            |
+| GET          | `/conversations/:id`                      | Conversation member                      |
+| POST         | `/conversations/:id/read`                 | Conversation member                      |
+| GET / POST   | `/conversations/:conversationId/messages` | Conversation member                      |
+| PATCH/DELETE | `/messages/:id`                           | Message sender (delete: sender or ADMIN) |
+| GET / POST   | `/reports`, `/reports/mine`               | Authenticated                            |
+| GET / PATCH  | `/admin/reports`, `/admin/reports/:id`    | ADMIN (audit-logged)                     |
+| GET          | `/admin/moderation-events`                | ADMIN (audit-logged)                     |
+
 ## Adapters (no provider hardcoded)
 
 Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:

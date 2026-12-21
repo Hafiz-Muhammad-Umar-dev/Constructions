@@ -1,5 +1,12 @@
 import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
-import { paginationSchema, type PaginationInput } from '@cm/validation';
+import {
+  paginationSchema,
+  reportListQuerySchema,
+  updateReportSchema,
+  type PaginationInput,
+  type ReportListQueryInput,
+  type UpdateReportInput,
+} from '@cm/validation';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { ClientIp, CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
@@ -47,5 +54,38 @@ export class AdminController {
     @ClientIp() ipAddress: string,
   ) {
     return this.adminService.listAuditLogs(admin.userId, query.page, query.pageSize, ipAddress);
+  }
+
+  @Get('reports')
+  listReports(
+    @CurrentUser() admin: AuthenticatedUser,
+    @Query(new ZodValidationPipe(reportListQuerySchema)) query: ReportListQueryInput,
+    @ClientIp() ipAddress: string,
+  ) {
+    return this.adminService.listReports(admin.userId, query, ipAddress);
+  }
+
+  @Patch('reports/:id')
+  updateReport(
+    @CurrentUser() admin: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body(new ZodValidationPipe(updateReportSchema)) body: UpdateReportInput,
+    @ClientIp() ipAddress: string,
+  ) {
+    return this.adminService.updateReport(admin.userId, id, body, ipAddress);
+  }
+
+  @Get('moderation-events')
+  listModerationEvents(
+    @CurrentUser() admin: AuthenticatedUser,
+    @Query(new ZodValidationPipe(paginationSchema)) query: PaginationInput,
+    @ClientIp() ipAddress: string,
+  ) {
+    return this.adminService.listModerationEvents(
+      admin.userId,
+      query.page,
+      query.pageSize,
+      ipAddress,
+    );
   }
 }

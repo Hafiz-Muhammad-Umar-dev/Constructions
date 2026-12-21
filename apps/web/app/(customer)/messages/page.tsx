@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { ConversationInbox } from '@/components/conversation-inbox';
 
 export default function MessagesPage() {
-  return <PlaceholderPage titleKey="messages" />;
+  return <ConversationInbox basePath="/messages" />;
 }

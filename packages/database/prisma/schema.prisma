@@ -173,6 +173,7 @@ model ProviderProfile {
   specialties          ProviderSpecialty[]
   projects             Project[]
   savedBy              SavedBuilder[]
+  conversations        Conversation[]
   meetings             Meeting[]
   reviews              Review[]
   paymentTransactions  PaymentTransaction[]
@@ -293,15 +294,19 @@ model SavedBuilder {
 // ===========================================================================
 
 model Conversation {
-  id        String   @id @default(cuid())
-  type      String   @default("DIRECT")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                String   @id @default(cuid())
+  type              String   @default("DIRECT")
+  providerProfileId String?
+  providerProfile   ProviderProfile? @relation(fields: [providerProfileId], references: [id], onDelete: SetNull)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   members          ConversationMember[]
   messages         Message[]
   moderationEvents ModerationEvent[]
   meetings         Meeting[]
+
+  @@index([providerProfileId])
 }
 
 model ConversationMember {

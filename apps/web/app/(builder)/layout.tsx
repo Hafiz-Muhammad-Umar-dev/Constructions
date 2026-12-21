@@ -7,6 +7,7 @@ export default async function BuilderLayout({ children }: { children: React.Reac
   const links = [
     { href: '/builder/profile', label: t('profile') },
     { href: '/builder/portfolio', label: 'Portfolio' },
+    { href: '/builder/messages', label: t('messages') },
     { href: '/builder/team', label: 'Team' },
     { href: '/builder/verification', label: 'Verification' },
     { href: '/builder/meetings', label: t('meetings') },

@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@cm/ui';
 import { ReviewForm } from '@/components/review-form';
 import { SaveBuilderButton } from '@/components/save-builder-button';
+import { StartConversationButton } from '@/components/start-conversation-button';
 import { RatingStars, VerificationBadge } from '@/components/verification-badge';
 import { ApiError } from '@/lib/api';
 import { formatDateTimePKT, formatPKR } from '@/lib/format';
@@ -70,7 +71,10 @@ export default async function BuilderProfilePage({ params }: { params: Promise<{
                 {provider.headline ? ` · ${provider.headline}` : ''}
               </CardDescription>
             </div>
-            <SaveBuilderButton providerProfileId={provider.id} />
+            <div className="flex flex-wrap items-start gap-2">
+              <StartConversationButton providerProfileId={provider.id} />
+              <SaveBuilderButton providerProfileId={provider.id} />
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

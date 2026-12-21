@@ -13,6 +13,8 @@ import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { PortfolioModule } from './modules/portfolio/portfolio.module';
 import { ProvidersModule } from './modules/providers/providers.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
+import { MessagingModule } from './modules/messaging/messaging.module';
+import { ModerationModule } from './modules/moderation/moderation.module';
 import { HealthController } from './health/health.controller';
 import { SessionAuthGuard } from './common/guards/session-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -36,6 +38,8 @@ import { RequestLogInterceptor } from './common/interceptors/request-log.interce
     PortfolioModule,
     DiscoveryModule,
     ReviewsModule,
+    MessagingModule,
+    ModerationModule,
     AdminModule,
   ],
   controllers: [HealthController],

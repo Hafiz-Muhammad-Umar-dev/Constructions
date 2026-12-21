@@ -64,6 +64,43 @@
     "comingSoon": "This screen is scaffolded and will be implemented in a later phase.",
     "body": "Navigation, layout, authentication guards and API wiring are ready for the next phase of work."
   },
+  "messaging": {
+    "start": {
+      "button": "Message builder",
+      "working": "Opening chat…",
+      "error": "Could not start a conversation. Please try again."
+    },
+    "inbox": {
+      "title": "Messages",
+      "subtitle": "Conversations with builders and customers.",
+      "loading": "Loading conversations…",
+      "signInRequired": "Sign in to view your messages.",
+      "empty": "No conversations yet. Start one from a builder profile.",
+      "browse": "Find builders",
+      "loadError": "Could not load conversations.",
+      "unread": "{count, plural, one {# new} other {# new}}",
+      "deletedMessage": "Message deleted",
+      "noMessages": "No messages yet",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "thread": {
+      "back": "Back to messages",
+      "loading": "Loading conversation…",
+      "signInRequired": "Sign in to view this conversation.",
+      "loadError": "Could not load this conversation.",
+      "sendError": "Could not send the message.",
+      "inputLabel": "Message",
+      "placeholder": "Write a message…",
+      "sending": "Sending…",
+      "send": "Send",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this message?",
+      "deleted": "This message was deleted.",
+      "edited": "edited",
+      "empty": "No messages yet. Say hello."
+    }
+  },
   "marketplace": {
     "verification": {
       "verified": "Verified",
@@ -221,6 +258,39 @@
       "savedOn": "Saved {date}",
       "error": "Something went wrong. Please try again.",
       "browse": "Browse builders"
+    }
+  },
+  "admin": {
+    "reports": {
+      "title": "Reports and moderation",
+      "subtitle": "Review user reports and flagged message content.",
+      "loading": "Loading reports…",
+      "signInRequired": "Sign in as an admin to review reports.",
+      "loadError": "Could not load reports. You may not have admin access.",
+      "error": "Something went wrong. Please try again.",
+      "filterLabel": "Filter by status",
+      "allStatuses": "All statuses",
+      "statusOpen": "Open",
+      "statusResolved": "Resolved",
+      "statusDismissed": "Dismissed",
+      "reportsTitle": "Reports",
+      "reportsEmpty": "No reports found.",
+      "eventsTitle": "Flagged messages",
+      "eventsEmpty": "No moderation events yet.",
+      "targetLabel": "Target",
+      "reasonLabel": "Reason",
+      "reporterLabel": "Reported by",
+      "detailsLabel": "Details",
+      "resolutionNoteLabel": "Resolution note",
+      "createdAtLabel": "Created",
+      "resolve": "Resolve",
+      "dismiss": "Dismiss",
+      "notePrompt": "Optional resolution note:",
+      "eventTypeLabel": "Event",
+      "severityLabel": "Severity",
+      "actorLabel": "Sender",
+      "matchedLabel": "Pattern",
+      "messageLabel": "Message"
     }
   }
 }

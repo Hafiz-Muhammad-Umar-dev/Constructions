@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { AdminReportsManager } from '@/components/admin-reports-manager';
 
 export default function AdminReportsPage() {
-  return <PlaceholderPage titleKey="reports" />;
+  return <AdminReportsManager />;
 }

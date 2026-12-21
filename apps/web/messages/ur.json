@@ -64,6 +64,43 @@
     "comingSoon": "یہ اسکرین ابھی تیار کی گئی ہے اور اگلے مرحلے میں مکمل ہوگی۔",
     "body": "نیویگیشن، لے آؤٹ، توثیق اور API کنکشن اگلے مرحلے کے لیے تیار ہیں۔"
   },
+  "messaging": {
+    "start": {
+      "button": "بلڈر کو پیغام بھیجیں",
+      "working": "چیٹ کھل رہی ہے…",
+      "error": "گفتگو شروع نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+    },
+    "inbox": {
+      "title": "پیغامات",
+      "subtitle": "بلڈرز اور گاہکوں کے ساتھ گفتگو۔",
+      "loading": "گفتگو لوڈ ہو رہی ہے…",
+      "signInRequired": "اپنے پیغامات دیکھنے کے لیے لاگ ان کریں۔",
+      "empty": "ابھی کوئی گفتگو نہیں۔ بلڈر پروفائل سے شروع کریں۔",
+      "browse": "بلڈرز تلاش کریں",
+      "loadError": "گفتگو لوڈ نہیں ہو سکی۔",
+      "unread": "{count, plural, one {# نیا} other {# نئے}}",
+      "deletedMessage": "پیغام حذف ہو گیا",
+      "noMessages": "ابھی کوئی پیغام نہیں",
+      "previous": "پچھلا",
+      "next": "اگلا"
+    },
+    "thread": {
+      "back": "پیغامات پر واپس",
+      "loading": "گفتگو لوڈ ہو رہی ہے…",
+      "signInRequired": "یہ گفتگو دیکھنے کے لیے لاگ ان کریں۔",
+      "loadError": "یہ گفتگو لوڈ نہیں ہو سکی۔",
+      "sendError": "پیغام نہیں بھیجا جا سکا۔",
+      "inputLabel": "پیغام",
+      "placeholder": "پیغام لکھیں…",
+      "sending": "بھیجا جا رہا ہے…",
+      "send": "بھیجیں",
+      "delete": "حذف کریں",
+      "deleteConfirm": "یہ پیغام حذف کریں؟",
+      "deleted": "یہ پیغام حذف کر دیا گیا تھا۔",
+      "edited": "ترمیم شدہ",
+      "empty": "ابھی کوئی پیغام نہیں۔ سلام کہیں۔"
+    }
+  },
   "marketplace": {
     "verification": {
       "verified": "تصدیق شدہ",
@@ -221,6 +258,39 @@
       "savedOn": "محفوظ کیا گیا: {date}",
       "error": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
       "browse": "بلڈرز دیکھیں"
+    }
+  },
+  "admin": {
+    "reports": {
+      "title": "رپورٹس اور ماڈریشن",
+      "subtitle": "صارفین کی رپورٹس اور نشان زدہ پیغامات کا جائزہ لیں۔",
+      "loading": "رپورٹس لوڈ ہو رہی ہیں…",
+      "signInRequired": "رپورٹس دیکھنے کے لیے ایڈمن کے طور پر لاگ ان کریں۔",
+      "loadError": "رپورٹس لوڈ نہیں ہو سکیں۔ ہو سکتا ہے آپ کو ایڈمن رسائی حاصل نہ ہو۔",
+      "error": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+      "filterLabel": "حالت کے مطابق فلٹر",
+      "allStatuses": "تمام حالتیں",
+      "statusOpen": "کھلی",
+      "statusResolved": "حل شدہ",
+      "statusDismissed": "مسترد",
+      "reportsTitle": "رپورٹس",
+      "reportsEmpty": "کوئی رپورٹ نہیں ملی۔",
+      "eventsTitle": "نشان زدہ پیغامات",
+      "eventsEmpty": "ابھی کوئی ماڈریشن ایونٹ نہیں۔",
+      "targetLabel": "ہدف",
+      "reasonLabel": "وجہ",
+      "reporterLabel": "رپورٹ کنندہ",
+      "detailsLabel": "تفصیلات",
+      "resolutionNoteLabel": "حل کا نوٹ",
+      "createdAtLabel": "تخلیق",
+      "resolve": "حل کریں",
+      "dismiss": "مسترد کریں",
+      "notePrompt": "اختیاری حل کا نوٹ:",
+      "eventTypeLabel": "ایونٹ",
+      "severityLabel": "شدت",
+      "actorLabel": "بھیجنے والا",
+      "matchedLabel": "پیٹرن",
+      "messageLabel": "پیغام"
     }
   }
 }
