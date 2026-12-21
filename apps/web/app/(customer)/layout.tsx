@@ -6,6 +6,7 @@ export default async function CustomerLayout({ children }: { children: React.Rea
   const t = await getTranslations('nav');
   const links = [
     { href: '/dashboard', label: t('dashboard') },
+    { href: '/saved', label: t('saved') },
     { href: '/inquiries', label: 'Inquiries' },
     { href: '/messages', label: t('messages') },
     { href: '/meetings', label: t('meetings') },

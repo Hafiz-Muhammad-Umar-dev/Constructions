@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { PortfolioManager } from '@/components/portfolio-manager';
 
 export default function BuilderPortfolioPage() {
-  return <PlaceholderPage titleKey="portfolio" />;
+  return <PortfolioManager />;
 }

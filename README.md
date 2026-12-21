@@ -114,6 +114,26 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 | GET         | `/admin/users`, `/admin/users/:id`, `/admin/audit-logs` | ADMIN (audit-logged)               |
 | PATCH       | `/admin/users/:id/status`                               | ADMIN (audit-logged)               |
 
+## Marketplace API (Phase 2)
+
+| Method       | Path                                                                              | Access                                                                                        |
+| ------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| GET          | `/providers`                                                                      | Public (search: `q`, `city`, `area`, `specialty`, `verifiedOnly`, `sort`, `page`, `pageSize`) |
+| GET          | `/providers/me`                                                                   | Authenticated                                                                                 |
+| GET / PATCH  | `/providers/:id`                                                                  | Public / Org OWNER-ADMIN                                                                      |
+| GET          | `/discovery/locations`, `/discovery/specialties`, `/discovery/project-categories` | Public                                                                                        |
+| GET / POST   | `/saved-builders`                                                                 | Authenticated                                                                                 |
+| GET / DELETE | `/saved-builders/:providerProfileId`                                              | Authenticated                                                                                 |
+| GET          | `/providers/:providerProfileId/projects`                                          | Public                                                                                        |
+| GET          | `/providers/:providerProfileId/projects/manage`                                   | Org OWNER-ADMIN                                                                               |
+| POST         | `/providers/:providerProfileId/projects`                                          | Org OWNER-ADMIN                                                                               |
+| PATCH/DELETE | `/providers/:providerProfileId/projects/:projectId`                               | Org OWNER-ADMIN                                                                               |
+| GET          | `/providers/:providerProfileId/reviews`                                           | Public                                                                                        |
+| POST         | `/providers/:providerProfileId/reviews`                                           | Authenticated (not own org)                                                                   |
+| GET          | `/reviews/mine`                                                                   | Authenticated                                                                                 |
+| PATCH        | `/reviews/:id`                                                                    | Review author                                                                                 |
+| DELETE       | `/reviews/:id`                                                                    | Review author or ADMIN                                                                        |
+
 ## Adapters (no provider hardcoded)
 
 Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:
@@ -137,7 +157,7 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 
 - [x] Phase 0 — Workspace setup
 - [x] Phase 1 — Foundation
-- [ ] Phase 2 — Marketplace (portfolio, discovery, reviews)
+- [x] Phase 2 — Marketplace (portfolio, discovery, reviews)
 - [ ] Phase 3 — Communication (messaging, moderation, meetings, worker)
 - [ ] Phase 4 — Trust & payments
 - [ ] Phase 5 — Launch readiness

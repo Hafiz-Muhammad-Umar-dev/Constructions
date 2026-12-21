@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { BuilderProfileEditor } from '@/components/builder-profile-editor';
 
 export default function BuilderProfileManagementPage() {
-  return <PlaceholderPage titleKey="builderProfileManagement" />;
+  return <BuilderProfileEditor />;
 }

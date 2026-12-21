@@ -254,6 +254,7 @@ model Project {
   media ProjectMedia[]
 
   @@index([organizationId])
+  @@index([organizationId, status])
   @@index([categoryId])
   @@index([locationId])
 }
@@ -574,6 +575,7 @@ model Review {
 
   @@index([providerProfileId])
   @@index([authorUserId])
+  @@unique([authorUserId, providerProfileId])
 }
 
 model Report {

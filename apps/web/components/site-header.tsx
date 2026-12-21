@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { AuthNav } from './auth-nav';
 
 export async function SiteHeader() {
   const t = await getTranslations('nav');
@@ -29,6 +30,7 @@ export async function SiteHeader() {
           <Link href="/admin/reports" className="hover:text-emerald-700">
             {t('admin')}
           </Link>
+          <AuthNav />
         </nav>
       </div>
     </header>

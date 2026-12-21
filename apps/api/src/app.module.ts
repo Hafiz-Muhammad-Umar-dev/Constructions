@@ -9,6 +9,10 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { OrganizationsModule } from './modules/organizations/organizations.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { DiscoveryModule } from './modules/discovery/discovery.module';
+import { PortfolioModule } from './modules/portfolio/portfolio.module';
+import { ProvidersModule } from './modules/providers/providers.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 import { HealthController } from './health/health.controller';
 import { SessionAuthGuard } from './common/guards/session-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -28,6 +32,10 @@ import { RequestLogInterceptor } from './common/interceptors/request-log.interce
     AuthModule,
     UsersModule,
     OrganizationsModule,
+    ProvidersModule,
+    PortfolioModule,
+    DiscoveryModule,
+    ReviewsModule,
     AdminModule,
   ],
   controllers: [HealthController],

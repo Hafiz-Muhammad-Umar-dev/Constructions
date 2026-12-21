@@ -144,6 +144,14 @@ export class OrganizationsService {
     return { message: 'Member removed' };
   }
 
+  async assertOrganizationRole(
+    organizationId: string,
+    userId: string,
+    allowed: OrganizationMemberRole[],
+  ) {
+    return this.requireRole(organizationId, userId, allowed);
+  }
+
   private async requireRole(
     organizationId: string,
     userId: string,
