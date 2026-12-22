@@ -15,10 +15,43 @@ const QUEUE_NAME = 'communication-jobs';
 const JOB_MEETING_SWEEP = 'meeting-sweep';
 const JOB_MEETING_REMINDERS = 'meeting-reminders';
 
+function redactRedisUrl(redisUrl: string): string {
+  return redisUrl.replace(/\/\/[^@]*@/, '//***@');
+}
+
+async function assertRedisReachable(redisUrl: string): Promise<void> {
+  const probe = new IORedis(redisUrl, {
+    lazyConnect: true,
+    connectTimeout: 4000,
+    maxRetriesPerRequest: 1,
+    retryStrategy: () => null,
+  });
+  probe.on('error', () => undefined);
+  try {
+    await probe.connect();
+    await probe.ping();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Cannot reach Redis at ${redactRedisUrl(redisUrl)} (${message}). Start Redis or set REDIS_URL to a reachable instance.`,
+    );
+  } finally {
+    probe.disconnect();
+  }
+}
+
 async function main(): Promise<void> {
   const redisUrl = process.env.REDIS_URL;
   if (!redisUrl) {
     console.error('[worker] REDIS_URL is not set. Configure REDIS_URL to connect BullMQ.');
+    process.exitCode = 1;
+    return;
+  }
+
+  try {
+    await assertRedisReachable(redisUrl);
+  } catch (error) {
+    console.error(`[worker] ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;
     return;
   }
