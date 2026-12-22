@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { MeetingsList } from '@/components/meetings-list';
 
 export default function MeetingsPage() {
-  return <PlaceholderPage titleKey="meetings" />;
+  return <MeetingsList basePath="/meetings" />;
 }

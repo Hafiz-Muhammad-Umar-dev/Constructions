@@ -390,6 +390,7 @@ model Meeting {
   scheduledStartAt  DateTime?
   scheduledEndAt    DateTime?
   timezone          String          @default("Asia/Karachi")
+  videoRoomId       String?
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
 

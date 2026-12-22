@@ -1,6 +1,7 @@
 export * from './auth';
 export * from './common';
 export * from './marketplace';
+export * from './meeting';
 export * from './messaging';
 export * from './moderation';
 export * from './organization';

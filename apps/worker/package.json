@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "@cm/database": "workspace:*",
-    "@cm/shared": "workspace:*"
+    "@cm/shared": "workspace:*",
+    "bullmq": "^6.9.0",
+    "dotenv": "^16.6.1",
+    "ioredis": "^6.2.0"
   },
   "devDependencies": {
     "@cm/config": "workspace:*",

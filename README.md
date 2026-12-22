@@ -134,18 +134,30 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 | PATCH        | `/reviews/:id`                                                                    | Review author                                                                                 |
 | DELETE       | `/reviews/:id`                                                                    | Review author or ADMIN                                                                        |
 
-## Messaging & moderation API (Phase 3 — in progress)
+## Communication API (Phase 3)
 
-| Method       | Path                                      | Access                                   |
-| ------------ | ----------------------------------------- | ---------------------------------------- |
-| GET / POST   | `/conversations`                          | Authenticated                            |
-| GET          | `/conversations/:id`                      | Conversation member                      |
-| POST         | `/conversations/:id/read`                 | Conversation member                      |
-| GET / POST   | `/conversations/:conversationId/messages` | Conversation member                      |
-| PATCH/DELETE | `/messages/:id`                           | Message sender (delete: sender or ADMIN) |
-| GET / POST   | `/reports`, `/reports/mine`               | Authenticated                            |
-| GET / PATCH  | `/admin/reports`, `/admin/reports/:id`    | ADMIN (audit-logged)                     |
-| GET          | `/admin/moderation-events`                | ADMIN (audit-logged)                     |
+| Method       | Path                                                     | Access                                   |
+| ------------ | -------------------------------------------------------- | ---------------------------------------- |
+| GET / POST   | `/conversations`                                         | Authenticated                            |
+| GET          | `/conversations/:id`                                     | Conversation member                      |
+| POST         | `/conversations/:id/read`                                | Conversation member                      |
+| GET / POST   | `/conversations/:conversationId/messages`                | Conversation member                      |
+| PATCH/DELETE | `/messages/:id`                                          | Message sender (delete: sender or ADMIN) |
+| GET / POST   | `/reports`, `/reports/mine`                              | Authenticated                            |
+| GET / PATCH  | `/admin/reports`, `/admin/reports/:id`                   | ADMIN (audit-logged)                     |
+| GET          | `/admin/moderation-events`                               | ADMIN (audit-logged)                     |
+| POST / GET   | `/meetings`                                              | Authenticated                            |
+| GET          | `/meetings/:id`                                          | Meeting participant                      |
+| POST         | `/meetings/:id/accept`, `/reject`, `/confirm`, `/cancel` | Meeting participant / builder            |
+| POST         | `/meetings/:id/slots`                                    | Meeting participant                      |
+| POST         | `/meetings/:id/join`, `/complete`, `/no-show`            | Meeting participant / builder            |
+
+## Worker jobs
+
+`apps/worker` runs BullMQ schedules against `REDIS_URL` (root `.env`):
+
+- `meeting-sweep` every 5 minutes — expires stale unconfirmed meeting requests (after 7 days).
+- `meeting-reminders` every minute — notifies participants of `CONFIRMED` meetings starting within 30 minutes.
 
 ## Adapters (no provider hardcoded)
 
@@ -171,6 +183,6 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - [x] Phase 0 — Workspace setup
 - [x] Phase 1 — Foundation
 - [x] Phase 2 — Marketplace (portfolio, discovery, reviews)
-- [ ] Phase 3 — Communication (messaging, moderation, meetings, worker)
+- [x] Phase 3 — Communication (messaging, moderation, meetings, worker)
 - [ ] Phase 4 — Trust & payments
 - [ ] Phase 5 — Launch readiness
