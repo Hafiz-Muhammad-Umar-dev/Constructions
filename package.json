@@ -34,5 +34,9 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,css}": "prettier --write"
+  },
+  "dependencies": {
+    "@neon/config": "^1.18.2",
+    "@neon/env": "^2.1.31"
   }
 }
