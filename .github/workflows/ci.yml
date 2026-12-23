@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql://cm:cm@localhost:5432/construction_marketplace?schema=public
+
+jobs:
+  quality:
+    name: Format, lint, typecheck, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  build:
+    name: Build workspace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+  prisma-schema:
+    name: Prisma schema (${{ matrix.provider }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - provider: postgresql
+            database_url: postgresql://cm:cm@localhost:5432/construction_marketplace?schema=public
+          - provider: mysql
+            database_url: mysql://cm:cm@localhost:3306/construction_marketplace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node packages/database/scripts/set-provider.mjs ${{ matrix.provider }}
+      - name: Validate schema
+        run: pnpm --filter @cm/database exec prisma validate
+        env:
+          DATABASE_URL: ${{ matrix.database_url }}
+      - name: Generate client
+        run: pnpm --filter @cm/database db:generate
+        env:
+          DATABASE_URL: ${{ matrix.database_url }}

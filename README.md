@@ -212,6 +212,7 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - [ADR-0002 Portable Prisma](docs/architecture/adr-0002-portable-prisma.md)
 - [ADR-0003 Adapters](docs/architecture/adr-0003-adapter-pattern.md)
 - [Phase 1 notes](docs/architecture/phase-1-foundation.md)
+- [Phase 5 launch readiness](docs/architecture/phase-5-launch-readiness.md)
 - [Open decisions](docs/architecture/open-decisions.md)
 
 ## Phase status
@@ -221,4 +222,4 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - [x] Phase 2 — Marketplace (portfolio, discovery, reviews)
 - [x] Phase 3 — Communication (messaging, moderation, meetings, worker)
 - [x] Phase 4 — Trust & payments
-- [ ] Phase 5 — Launch readiness
+- [x] Phase 5 — Launch readiness

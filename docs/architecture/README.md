@@ -7,3 +7,5 @@
 | [ADR-0003](./adr-0003-adapter-pattern.md)  | Adapter pattern for external services            | Accepted |
 
 See [open-decisions.md](./open-decisions.md) for decisions that are intentionally deferred and configurable.
+
+Launch and operations notes: [phase-5-launch-readiness.md](./phase-5-launch-readiness.md).
