@@ -205,6 +205,14 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - `StorageProvider` → `InMemoryStorageProvider` (S3/MinIO adapter next)
 - `EmailPushProvider` → `MockEmailPushProvider` (logs email to console, incl. reset link)
 
+## Deployed environment
+
+- **Web (Vercel):** https://constructions-marketplace-web.vercel.app (Root Directory `apps/web`)
+- **API (Vercel serverless):** https://constructions-marketplace-api.vercel.app
+  (`/health`, `/api/v1`; repo-root project using `api/index.js` + `vercel.json` rewrites)
+- **Database:** Neon PostgreSQL (`DATABASE_URL` configured in Vercel)
+- **Worker:** `apps/worker` needs a long-running host with `REDIS_URL`; it is not part of the Vercel deployment.
+
 ## Documentation
 
 - [Architecture index](docs/architecture/README.md)

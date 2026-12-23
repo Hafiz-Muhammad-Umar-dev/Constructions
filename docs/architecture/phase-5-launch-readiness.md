@@ -13,6 +13,16 @@ before exposing the platform to real users.
 - **prisma-schema** — validates and generates the Prisma schema with both
   `postgresql` and `mysql` providers via `packages/database/scripts/set-provider.mjs`
 
+## Current hosted environment
+
+| Component | Host                                                | Notes                                                                                                       |
+| --------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Web       | Vercel (`constructions-marketplace-web`)            | Root Directory `apps/web`; `NEXT_PUBLIC_API_URL` set to the API alias                                       |
+| API       | Vercel serverless (`constructions-marketplace-api`) | Repo root; `api/index.js` handler, `vercel.json` rewrites, Prisma targets include Vercel and Alpine engines |
+| Database  | Neon PostgreSQL                                     | Schema pushed and seeded with locations, specialties, project categories                                    |
+| Redis     | Railway Redis + TCP proxy                           | `REDIS_URL` configured in Vercel/API env and local `.env`                                                   |
+| Worker    | Not yet hosted                                      | Needs a long-running process host with `REDIS_URL` (Railway trial blocked new services)                     |
+
 ## Required environment
 
 | Variable                                                                                        | Notes                                                                      |
