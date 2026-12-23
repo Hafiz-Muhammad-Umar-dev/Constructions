@@ -5,6 +5,7 @@ export * from './meeting';
 export * from './messaging';
 export * from './moderation';
 export * from './organization';
+export * from './payments';
 export * from './portfolio';
 export * from './profile';
 export * from './review';

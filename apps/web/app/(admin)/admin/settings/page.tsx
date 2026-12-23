@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { AdminSettingsManager } from '@/components/admin-settings-manager';
 
 export default function AdminSettingsPage() {
-  return <PlaceholderPage titleKey="adminSettings" />;
+  return <AdminSettingsManager />;
 }

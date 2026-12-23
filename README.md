@@ -169,6 +169,15 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 | GET    | `/admin/verifications/:id` | ADMIN                                 |
 | PATCH  | `/admin/verifications/:id` | ADMIN — approve/reject (audit-logged) |
 
+## Admin settings API (Phase 4)
+
+| Method       | Path                          | Access                        |
+| ------------ | ----------------------------- | ----------------------------- |
+| GET / POST   | `/admin/payment-policies`     | ADMIN (audit-logged)          |
+| PATCH/DELETE | `/admin/payment-policies/:id` | ADMIN (audit-logged)          |
+| GET          | `/admin/settings`             | ADMIN (audit-logged)          |
+| PUT          | `/admin/settings/:key`        | ADMIN — upsert (audit-logged) |
+
 ## Adapters (no provider hardcoded)
 
 Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:
