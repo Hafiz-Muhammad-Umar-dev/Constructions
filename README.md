@@ -159,6 +159,16 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 - `meeting-sweep` every 5 minutes — expires stale unconfirmed meeting requests (after 7 days).
 - `meeting-reminders` every minute — notifies participants of `CONFIRMED` meetings starting within 30 minutes.
 
+## Verification API (Phase 4)
+
+| Method | Path                       | Access                                |
+| ------ | -------------------------- | ------------------------------------- |
+| POST   | `/verifications`           | Authenticated (Org OWNER/ADMIN)       |
+| GET    | `/verifications/mine`      | Authenticated                         |
+| GET    | `/admin/verifications`     | ADMIN (audit-logged)                  |
+| GET    | `/admin/verifications/:id` | ADMIN                                 |
+| PATCH  | `/admin/verifications/:id` | ADMIN — approve/reject (audit-logged) |
+
 ## Adapters (no provider hardcoded)
 
 Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:

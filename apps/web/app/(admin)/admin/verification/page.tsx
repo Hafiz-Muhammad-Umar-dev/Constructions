@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { AdminVerificationManager } from '@/components/admin-verification-manager';
 
 export default function AdminVerificationPage() {
-  return <PlaceholderPage titleKey="adminVerification" />;
+  return <AdminVerificationManager />;
 }

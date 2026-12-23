@@ -379,5 +379,59 @@
       "timelineUpdate": "Update",
       "error": "Something went wrong. Please try again."
     }
+  },
+  "verification": {
+    "caseStatus": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "builder": {
+      "title": "Verification",
+      "subtitle": "Submit your construction firm for manual review to earn a verified badge.",
+      "loading": "Loading verification…",
+      "signInRequired": "Sign in as a builder to manage verification.",
+      "noProfile": "No builder profile is linked to your account yet.",
+      "profileLabel": "Organization profile",
+      "currentStatus": "Verification status",
+      "pendingNotice": "Your verification case is under review. We will notify you once it is processed.",
+      "verifiedNotice": "Your builder profile is verified.",
+      "rejectedNotice": "Your previous verification case was rejected. You can submit a new case below.",
+      "submitTitle": "Submit verification case",
+      "nameLabel": "Registered business name",
+      "namePlaceholder": "Karachi Builders (Pvt) Ltd",
+      "referenceLabel": "Registration or license reference (optional)",
+      "referencePlaceholder": "SECP / PEC registration number",
+      "submit": "Submit for verification",
+      "submitting": "Submitting…",
+      "success": "Verification case submitted.",
+      "error": "Something went wrong. Please try again.",
+      "casesTitle": "Your verification cases",
+      "casesEmpty": "No verification cases submitted yet.",
+      "submittedLabel": "Submitted",
+      "reviewedLabel": "Reviewed",
+      "noteLabel": "Reviewer note"
+    },
+    "admin": {
+      "title": "Verification cases",
+      "subtitle": "Review builder verification submissions and approve or reject them.",
+      "loading": "Loading verification cases…",
+      "signInRequired": "Sign in as an admin to review verification cases.",
+      "loadError": "Could not load verification cases. You may not have admin access.",
+      "error": "Something went wrong. Please try again.",
+      "filterLabel": "Filter by status",
+      "allStatuses": "All statuses",
+      "empty": "No verification cases found.",
+      "organizationLabel": "Organization",
+      "providerLabel": "Builder profile",
+      "submittedByLabel": "Submitted by",
+      "referenceLabel": "Reference",
+      "submittedAtLabel": "Submitted",
+      "reviewedAtLabel": "Reviewed",
+      "noteLabel": "Reviewer note",
+      "approve": "Approve",
+      "reject": "Reject",
+      "notePrompt": "Optional reviewer note:"
+    }
   }
 }

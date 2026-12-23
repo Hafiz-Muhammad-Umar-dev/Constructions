@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { VerificationPanel } from '@/components/verification-panel';
 
 export default function BuilderVerificationPage() {
-  return <PlaceholderPage titleKey="verification" />;
+  return <VerificationPanel />;
 }
