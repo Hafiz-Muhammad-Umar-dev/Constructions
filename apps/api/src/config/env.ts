@@ -15,6 +15,7 @@ export const envSchema = z.object({
   VIDEO_PROVIDER: z.string().default('mock'),
   IDENTITY_VERIFIER: z.string().default('manual'),
   STORAGE_PROVIDER: z.string().default('local'),
+  CRON_SECRET: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

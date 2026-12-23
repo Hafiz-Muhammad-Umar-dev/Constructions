@@ -211,7 +211,11 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - **API (Vercel serverless):** https://constructions-marketplace-api.vercel.app
   (`/health`, `/api/v1`; repo-root project using `api/index.js` + `vercel.json` rewrites)
 - **Database:** Neon PostgreSQL (`DATABASE_URL` configured in Vercel)
-- **Worker:** `apps/worker` needs a long-running host with `REDIS_URL`; it is not part of the Vercel deployment.
+- **Worker jobs (Vercel + GitHub Actions):** protected cron endpoints at
+  `/api/v1/internal/cron/meeting-sweep` and `/meeting-reminders`; Vercel Cron runs
+  them daily (Hobby limit) and `.github/workflows/worker-cron.yml` runs them every
+  5 minutes using the `CRON_SECRET` GitHub secret. The standalone BullMQ worker
+  remains available for self-hosting with `REDIS_URL`.
 
 ## Documentation
 
