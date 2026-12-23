@@ -10,6 +10,7 @@ export default async function CustomerLayout({ children }: { children: React.Rea
     { href: '/inquiries', label: 'Inquiries' },
     { href: '/messages', label: t('messages') },
     { href: '/meetings', label: t('meetings') },
+    { href: '/payments', label: t('payments') },
   ];
 
   return (

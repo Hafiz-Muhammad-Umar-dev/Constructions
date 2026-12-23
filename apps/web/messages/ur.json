@@ -5,6 +5,7 @@
     "saved": "محفوظ",
     "messages": "پیغامات",
     "meetings": "میٹنگز",
+    "payments": "ادائیگیاں",
     "profile": "پروفائل",
     "admin": "ایڈمن",
     "signIn": "لاگ ان",
@@ -337,6 +338,28 @@
       "settingsFormEditTitle": "سیٹنگ میں ترمیم کریں",
       "updatedAtLabel": "اپ ڈیٹ",
       "settingSaved": "سیٹنگ محفوظ ہو گئی۔"
+    },
+    "payments": {
+      "title": "ادائیگیاں",
+      "subtitle": "پلیٹ فارم سروس فیس کے لین دین کا جائزہ لیں اور رقم واپس کریں۔",
+      "loading": "لین دین لوڈ ہو رہے ہیں…",
+      "signInRequired": "ادائیگیوں کے انتظام کے لیے ایڈمن کے طور پر لاگ ان کریں۔",
+      "loadError": "لین دین لوڈ نہیں ہو سکے۔ ہو سکتا ہے آپ کو ایڈمن رسائی حاصل نہ ہو۔",
+      "error": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+      "filterLabel": "حالت کے مطابق فلٹر",
+      "allStatuses": "تمام حالتیں",
+      "empty": "کوئی لین دین نہیں ملا۔",
+      "policyLabel": "پالیسی",
+      "meetingLabel": "میٹنگ",
+      "userLabel": "صارف",
+      "gatewayLabel": "گیٹ وے",
+      "referenceLabel": "حوالہ",
+      "createdLabel": "تخلیق",
+      "refundedLabel": "واپس شدہ",
+      "refund": "واپس کریں",
+      "refundPrompt": "واپسی کی رقم (چھوڑ دیں تو باقی مکمل رقم واپس ہوگی):",
+      "refundReasonPrompt": "اختیاری وجہِ واپسی:",
+      "invalidRefundAmount": "واپسی کی درست رقم درج کریں۔"
     }
   },
   "meetings": {
@@ -478,6 +501,36 @@
       "approve": "منظور کریں",
       "reject": "مسترد کریں",
       "notePrompt": "اختیاری جائزے کا نوٹ:"
+    }
+  },
+  "payments": {
+    "status": {
+      "PENDING": "زیرِ عمل",
+      "REQUIRES_ACTION": "کارروائی درکار",
+      "SUCCEEDED": "ادا شدہ",
+      "FAILED": "ناکام",
+      "PARTIALLY_REFUNDED": "جزوی واپسی",
+      "REFUNDED": "واپس شدہ"
+    },
+    "list": {
+      "title": "ادائیگیاں",
+      "subtitle": "آپ کے اکاؤنٹ کی پلیٹ فارم سروس فیس کے لین دین۔",
+      "loading": "ادائیگیاں لوڈ ہو رہی ہیں…",
+      "signInRequired": "اپنی ادائیگیاں دیکھنے کے لیے لاگ ان کریں۔",
+      "empty": "ابھی کوئی ادائیگی نہیں۔",
+      "loadError": "ادائیگیاں لوڈ نہیں ہو سکیں۔",
+      "policyLabel": "پالیسی",
+      "meetingLabel": "میٹنگ",
+      "refundedLabel": "واپس شدہ",
+      "createdLabel": "تخلیق",
+      "previous": "پچھلا",
+      "next": "اگلا"
+    },
+    "fee": {
+      "button": "پلیٹ فارم فیس ادا کریں",
+      "working": "ادائیگی شروع ہو رہی ہے…",
+      "created": "ادائیگی شروع ہو گئی ({status})۔",
+      "error": "ادائیگی شروع نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
     }
   }
 }

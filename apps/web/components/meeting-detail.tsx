@@ -19,6 +19,7 @@ import {
   rejectMeeting,
   type MeetingItem,
 } from '@/lib/meetings';
+import { MeetingFeeButton } from './meeting-fee-button';
 
 const STATUS_VARIANT: Record<string, 'default' | 'success' | 'warning' | 'danger' | 'info'> = {
   REQUESTED: 'warning',
@@ -328,6 +329,13 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
               >
                 {t('cancelMeeting')}
               </Button>
+            ) : null}
+
+            {!isProvider &&
+            !['COMPLETED', 'CANCELLED', 'EXPIRED', 'REJECTED', 'NO_SHOW'].includes(
+              meeting.status,
+            ) ? (
+              <MeetingFeeButton meetingId={meeting.id} />
             ) : null}
           </div>
 

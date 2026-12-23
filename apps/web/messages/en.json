@@ -5,6 +5,7 @@
     "saved": "Saved",
     "messages": "Messages",
     "meetings": "Meetings",
+    "payments": "Payments",
     "profile": "Profile",
     "admin": "Admin",
     "signIn": "Sign in",
@@ -337,6 +338,28 @@
       "settingsFormEditTitle": "Edit setting",
       "updatedAtLabel": "Updated",
       "settingSaved": "Setting saved."
+    },
+    "payments": {
+      "title": "Payments",
+      "subtitle": "Review platform service fee transactions and issue refunds.",
+      "loading": "Loading transactions…",
+      "signInRequired": "Sign in as an admin to manage payments.",
+      "loadError": "Could not load transactions. You may not have admin access.",
+      "error": "Something went wrong. Please try again.",
+      "filterLabel": "Filter by status",
+      "allStatuses": "All statuses",
+      "empty": "No transactions found.",
+      "policyLabel": "Policy",
+      "meetingLabel": "Meeting",
+      "userLabel": "User",
+      "gatewayLabel": "Gateway",
+      "referenceLabel": "Reference",
+      "createdLabel": "Created",
+      "refundedLabel": "Refunded",
+      "refund": "Refund",
+      "refundPrompt": "Refund amount in minor units (leave blank for full remaining refund):",
+      "refundReasonPrompt": "Optional refund reason:",
+      "invalidRefundAmount": "Enter a valid refund amount."
     }
   },
   "meetings": {
@@ -478,6 +501,36 @@
       "approve": "Approve",
       "reject": "Reject",
       "notePrompt": "Optional reviewer note:"
+    }
+  },
+  "payments": {
+    "status": {
+      "PENDING": "Pending",
+      "REQUIRES_ACTION": "Requires action",
+      "SUCCEEDED": "Paid",
+      "FAILED": "Failed",
+      "PARTIALLY_REFUNDED": "Partially refunded",
+      "REFUNDED": "Refunded"
+    },
+    "list": {
+      "title": "Payments",
+      "subtitle": "Platform service fee transactions for your account.",
+      "loading": "Loading payments…",
+      "signInRequired": "Sign in to view your payments.",
+      "empty": "No payments yet.",
+      "loadError": "Could not load payments.",
+      "policyLabel": "Policy",
+      "meetingLabel": "Meeting",
+      "refundedLabel": "Refunded",
+      "createdLabel": "Created",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "fee": {
+      "button": "Pay platform fee",
+      "working": "Starting payment…",
+      "created": "Payment started ({status}).",
+      "error": "Could not start the payment. Please try again."
     }
   }
 }

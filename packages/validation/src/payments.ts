@@ -1,4 +1,16 @@
 import { z } from 'zod';
+import { idSchema } from './common';
+
+const emptyToUndefined = (value: unknown): unknown => (value === '' ? undefined : value);
+
+export const PAYMENT_TRANSACTION_STATUS_VALUES = [
+  'PENDING',
+  'REQUIRES_ACTION',
+  'SUCCEEDED',
+  'FAILED',
+  'PARTIALLY_REFUNDED',
+  'REFUNDED',
+] as const;
 
 const currencySchema = z
   .string()
@@ -75,6 +87,40 @@ export const upsertPlatformSettingSchema = z
   })
   .strict();
 
+export const createPaymentIntentSchema = z
+  .object({
+    policyId: idSchema.optional(),
+    meetingId: idSchema.optional(),
+    baseAmount: z.number().int().min(1).max(1_000_000_000_000).optional(),
+    idempotencyKey: z
+      .string()
+      .trim()
+      .min(8)
+      .max(100)
+      .regex(/^[A-Za-z0-9_.:-]+$/, 'Use letters, numbers, dots, colons, underscores or hyphens')
+      .optional(),
+  })
+  .strict();
+
+export const refundTransactionSchema = z
+  .object({
+    amount: z.number().int().min(1).max(1_000_000_000_000).optional(),
+    reason: z.string().trim().max(500).nullable().optional(),
+  })
+  .strict()
+  .default({});
+
+export const paymentTransactionListQuerySchema = z
+  .object({
+    status: z.preprocess(emptyToUndefined, z.enum(PAYMENT_TRANSACTION_STATUS_VALUES).optional()),
+    page: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  })
+  .strict();
+
+export type CreatePaymentIntentInput = z.infer<typeof createPaymentIntentSchema>;
+export type RefundTransactionInput = z.infer<typeof refundTransactionSchema>;
+export type PaymentTransactionListQueryInput = z.infer<typeof paymentTransactionListQuerySchema>;
 export type CreatePaymentPolicyInput = z.infer<typeof createPaymentPolicySchema>;
 export type UpdatePaymentPolicyInput = z.infer<typeof updatePaymentPolicySchema>;
 export type UpsertPlatformSettingInput = z.infer<typeof upsertPlatformSettingSchema>;

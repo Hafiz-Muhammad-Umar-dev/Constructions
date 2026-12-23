@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createPaymentIntentSchema,
   createPaymentPolicySchema,
+  paymentTransactionListQuerySchema,
+  refundTransactionSchema,
   updatePaymentPolicySchema,
   upsertPlatformSettingSchema,
 } from './index';
@@ -49,6 +52,40 @@ describe('payment policy schemas', () => {
     expect(updatePaymentPolicySchema.safeParse({}).success).toBe(false);
     expect(updatePaymentPolicySchema.safeParse({ active: false }).success).toBe(true);
     expect(updatePaymentPolicySchema.safeParse({ feeValue: 100 }).success).toBe(true);
+  });
+});
+
+describe('payment transaction schemas', () => {
+  it('validates payment intents', () => {
+    expect(createPaymentIntentSchema.safeParse({}).success).toBe(true);
+    expect(
+      createPaymentIntentSchema.safeParse({
+        policyId: 'policy-1',
+        meetingId: 'meeting-1',
+        baseAmount: 500000,
+        idempotencyKey: 'intent-2026-01',
+      }).success,
+    ).toBe(true);
+    expect(createPaymentIntentSchema.safeParse({ idempotencyKey: 'short' }).success).toBe(false);
+    expect(createPaymentIntentSchema.safeParse({ baseAmount: -5 }).success).toBe(false);
+    expect(createPaymentIntentSchema.safeParse({ unknown: true }).success).toBe(false);
+  });
+
+  it('validates refunds and defaults when body omitted', () => {
+    expect(refundTransactionSchema.parse(undefined)).toEqual({});
+    expect(refundTransactionSchema.safeParse({ amount: 1500 }).success).toBe(true);
+    expect(refundTransactionSchema.safeParse({ amount: 0 }).success).toBe(false);
+    expect(refundTransactionSchema.safeParse({ reason: 'Duplicate charge' }).success).toBe(true);
+  });
+
+  it('validates transaction list filters', () => {
+    expect(paymentTransactionListQuerySchema.parse({})).toEqual({ page: 1, pageSize: 20 });
+    expect(paymentTransactionListQuerySchema.parse({ status: 'SUCCEEDED', page: '2' })).toEqual({
+      status: 'SUCCEEDED',
+      page: 2,
+      pageSize: 20,
+    });
+    expect(paymentTransactionListQuerySchema.safeParse({ status: 'PAID' }).success).toBe(false);
   });
 });
 

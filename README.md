@@ -178,6 +178,23 @@ Base path `/api/v1` (health stays at `/health`). Auth uses opaque bearer session
 | GET          | `/admin/settings`             | ADMIN (audit-logged)          |
 | PUT          | `/admin/settings/:key`        | ADMIN — upsert (audit-logged) |
 
+## Payments API (Phase 4)
+
+| Method | Path                                      | Access                                            |
+| ------ | ----------------------------------------- | ------------------------------------------------- |
+| GET    | `/payments/policies`                      | Authenticated (active, effective policies)        |
+| POST   | `/payments/intents`                       | Authenticated (computes fee from policy)          |
+| GET    | `/payments/transactions/mine`             | Authenticated                                     |
+| POST   | `/payments/webhook`                       | Public — HMAC via `x-payment-signature: sha256=…` |
+| GET    | `/admin/payments/transactions`            | ADMIN (audit-logged)                              |
+| POST   | `/admin/payments/transactions/:id/refund` | ADMIN (audit-logged)                              |
+
+Notes:
+
+- Percentage fee policies treat `feeValue` as basis points (e.g. `250` = 2.5%) applied to the request's `baseAmount`.
+- Webhook requests are verified against the raw body using `PAYMENT_WEBHOOK_SECRET`; duplicate `eventId`s are ignored idempotently.
+- Captured payments and succeeded refunds write `FinancialLedger` entries; only platform-service fees are handled (no construction contract payments).
+
 ## Adapters (no provider hardcoded)
 
 Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/manual:
@@ -203,5 +220,5 @@ Interfaces live in `apps/api/src/adapters`. Default implementations are mocks/ma
 - [x] Phase 1 — Foundation
 - [x] Phase 2 — Marketplace (portfolio, discovery, reviews)
 - [x] Phase 3 — Communication (messaging, moderation, meetings, worker)
-- [ ] Phase 4 — Trust & payments
+- [x] Phase 4 — Trust & payments
 - [ ] Phase 5 — Launch readiness
