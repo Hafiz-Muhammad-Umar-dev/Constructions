@@ -7,11 +7,13 @@ import {
   type MessageListQueryInput,
   type SendMessageInput,
 } from '@cm/validation';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { MessagesService } from './messages.service';
 
+@Roles('CUSTOMER', 'BUILDER')
 @Controller()
 export class MessagesController {
   constructor(private readonly messagesService: MessagesService) {}

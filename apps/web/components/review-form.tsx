@@ -7,12 +7,14 @@ import { Button, Label, Select, Textarea } from '@cm/ui';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import type { ReviewMine } from '@/lib/marketplace';
+import { useSession } from './session-provider';
 
 const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
 export function ReviewForm({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('marketplace.review');
   const router = useRouter();
+  const { user, loading: sessionLoading } = useSession();
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [myReview, setMyReview] = useState<ReviewMine | null>(null);
@@ -101,6 +103,8 @@ export function ReviewForm({ providerProfileId }: { providerProfileId: string })
     }
   }
 
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
   if (loading) return <p className="text-sm text-slate-500">{t('loading')}</p>;
   if (!token) return <p className="text-sm text-slate-600">{t('signInPrompt')}</p>;
 

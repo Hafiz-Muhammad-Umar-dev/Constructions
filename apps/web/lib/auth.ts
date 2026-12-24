@@ -1,6 +1,7 @@
 import { apiFetch } from './api';
 
 export const AUTH_TOKEN_STORAGE_KEY = 'cm:session-token';
+export const SESSION_CHANGED_EVENT = 'cm:session-changed';
 
 export interface SessionUser {
   id: string;
@@ -16,6 +17,12 @@ export interface SessionUser {
   } | null;
 }
 
+function notifySessionChanged(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(SESSION_CHANGED_EVENT));
+  }
+}
+
 export function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
   return window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
@@ -24,11 +31,13 @@ export function getStoredToken(): string | null {
 export function setStoredToken(token: string): void {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  notifySessionChanged();
 }
 
 export function clearStoredToken(): void {
   if (typeof window === 'undefined') return;
   window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+  notifySessionChanged();
 }
 
 export async function fetchCurrentUser(token?: string): Promise<SessionUser | null> {

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { RoleGate } from '@/components/role-gate';
 import { SiteHeader } from '@/components/site-header';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <>
+    <RoleGate allowedRoles={['ADMIN']}>
       <SiteHeader />
       <div className="mx-auto w-full max-w-6xl px-4 py-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-700">
@@ -31,6 +32,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </nav>
         <main>{children}</main>
       </div>
-    </>
+    </RoleGate>
   );
 }

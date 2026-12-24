@@ -7,10 +7,12 @@ import { Button, Input, Label } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { requestMeeting } from '@/lib/meetings';
+import { useSession } from './session-provider';
 
 export function RequestMeetingButton({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('meetings.request');
   const router = useRouter();
+  const { user, loading: sessionLoading } = useSession();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [title, setTitle] = useState('');
@@ -44,6 +46,9 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
       setBusy(false);
     }
   }
+
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
 
   if (!open) {
     return (

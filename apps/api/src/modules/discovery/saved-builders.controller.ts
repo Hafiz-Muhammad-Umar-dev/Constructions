@@ -6,10 +6,12 @@ import {
   type SavedBuilderInput,
 } from '@cm/validation';
 import { SavedBuildersService } from './saved-builders.service';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 
+@Roles('CUSTOMER')
 @Controller('saved-builders')
 export class SavedBuildersController {
   constructor(private readonly savedBuildersService: SavedBuildersService) {}

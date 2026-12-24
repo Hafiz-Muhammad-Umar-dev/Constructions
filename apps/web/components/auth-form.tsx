@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { homePathForRoles } from '@cm/shared';
 import {
   Button,
   Card,
@@ -58,9 +59,7 @@ export function AuthForm() {
             });
 
       setStoredToken(response.token);
-      const destination = response.user.roles.includes('BUILDER')
-        ? '/builder/profile'
-        : '/builders';
+      const destination = homePathForRoles(response.user.roles);
       router.push(destination);
       router.refresh();
     } catch (err) {

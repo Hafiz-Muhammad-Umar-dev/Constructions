@@ -6,7 +6,9 @@
     "messages": "Messages",
     "meetings": "Meetings",
     "payments": "Payments",
+    "portfolio": "Portfolio",
     "profile": "Profile",
+    "verification": "Verification",
     "admin": "Admin",
     "signIn": "Sign in",
     "signOut": "Sign out",
@@ -28,6 +30,20 @@
     "switchToSignUp": "New here? Create an account",
     "switchToSignIn": "Already have an account? Sign in",
     "error": "Something went wrong. Please try again."
+  },
+  "access": {
+    "checking": "Checking access…",
+    "redirecting": "Redirecting…"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Your customer workspace at a glance.",
+    "welcome": "Welcome back, {name}.",
+    "open": "Open",
+    "savedBody": "Review the builders you bookmarked.",
+    "messagesBody": "Continue conversations with builders.",
+    "meetingsBody": "Track meeting requests and join calls.",
+    "paymentsBody": "View platform fee transactions."
   },
   "home": {
     "eyebrow": "Pakistan-first construction marketplace",

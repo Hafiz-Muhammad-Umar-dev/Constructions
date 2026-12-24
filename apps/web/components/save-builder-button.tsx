@@ -5,9 +5,11 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@cm/ui';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
+import { useSession } from './session-provider';
 
 export function SaveBuilderButton({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('marketplace.save');
+  const { user, loading: sessionLoading } = useSession();
   const [token, setToken] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -62,6 +64,9 @@ export function SaveBuilderButton({ providerProfileId }: { providerProfileId: st
       setBusy(false);
     }
   }
+
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
 
   return (
     <div className="space-y-1">

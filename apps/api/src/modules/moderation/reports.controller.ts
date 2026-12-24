@@ -5,11 +5,13 @@ import {
   type CreateReportInput,
   type PaginationInput,
 } from '@cm/validation';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { ReportsService } from './reports.service';
 
+@Roles('CUSTOMER', 'BUILDER')
 @Controller('reports')
 export class ReportsController {
   constructor(private readonly reportsService: ReportsService) {}

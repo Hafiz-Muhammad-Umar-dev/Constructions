@@ -1,9 +1,42 @@
-import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
-import { AuthNav } from './auth-nav';
+'use client';
 
-export async function SiteHeader() {
-  const t = await getTranslations('nav');
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { getPrimaryAccessRole } from '@cm/shared';
+import { AuthNav } from './auth-nav';
+import { useSession } from './session-provider';
+
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+export function SiteHeader() {
+  const t = useTranslations('nav');
+  const { user, loading } = useSession();
+
+  const role = loading ? null : getPrimaryAccessRole(user?.roles ?? []);
+  let roleLinks: NavLink[] = [];
+
+  if (role === 'CUSTOMER') {
+    roleLinks = [
+      { href: '/dashboard', label: t('dashboard') },
+      { href: '/saved', label: t('saved') },
+      { href: '/messages', label: t('messages') },
+      { href: '/meetings', label: t('meetings') },
+      { href: '/payments', label: t('payments') },
+    ];
+  } else if (role === 'BUILDER') {
+    roleLinks = [
+      { href: '/builder/profile', label: t('profile') },
+      { href: '/builder/portfolio', label: t('portfolio') },
+      { href: '/builder/messages', label: t('messages') },
+      { href: '/builder/verification', label: t('verification') },
+      { href: '/builder/meetings', label: t('meetings') },
+    ];
+  } else if (role === 'ADMIN') {
+    roleLinks = [{ href: '/admin/reports', label: t('admin') }];
+  }
 
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -15,21 +48,11 @@ export async function SiteHeader() {
           <Link href="/builders" className="hover:text-emerald-700">
             {t('discover')}
           </Link>
-          <Link href="/dashboard" className="hover:text-emerald-700">
-            {t('dashboard')}
-          </Link>
-          <Link href="/messages" className="hover:text-emerald-700">
-            {t('messages')}
-          </Link>
-          <Link href="/meetings" className="hover:text-emerald-700">
-            {t('meetings')}
-          </Link>
-          <Link href="/builder/profile" className="hover:text-emerald-700">
-            {t('profile')}
-          </Link>
-          <Link href="/admin/reports" className="hover:text-emerald-700">
-            {t('admin')}
-          </Link>
+          {roleLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="hover:text-emerald-700">
+              {link.label}
+            </Link>
+          ))}
           <AuthNav />
         </nav>
       </div>

@@ -7,10 +7,12 @@ import { Button } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { startConversation } from '@/lib/messaging';
+import { useSession } from './session-provider';
 
 export function StartConversationButton({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('messaging.start');
   const router = useRouter();
+  const { user, loading: sessionLoading } = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,6 +33,9 @@ export function StartConversationButton({ providerProfileId }: { providerProfile
       setBusy(false);
     }
   }
+
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
 
   return (
     <div className="space-y-1">

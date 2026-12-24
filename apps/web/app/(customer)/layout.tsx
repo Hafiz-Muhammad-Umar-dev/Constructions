@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { RoleGate } from '@/components/role-gate';
 import { SiteHeader } from '@/components/site-header';
 
 export default async function CustomerLayout({ children }: { children: React.ReactNode }) {
@@ -7,14 +8,13 @@ export default async function CustomerLayout({ children }: { children: React.Rea
   const links = [
     { href: '/dashboard', label: t('dashboard') },
     { href: '/saved', label: t('saved') },
-    { href: '/inquiries', label: 'Inquiries' },
     { href: '/messages', label: t('messages') },
     { href: '/meetings', label: t('meetings') },
     { href: '/payments', label: t('payments') },
   ];
 
   return (
-    <>
+    <RoleGate allowedRoles={['CUSTOMER']}>
       <SiteHeader />
       <div className="mx-auto w-full max-w-6xl px-4 py-8">
         <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-sm">
@@ -30,6 +30,6 @@ export default async function CustomerLayout({ children }: { children: React.Rea
         </nav>
         <main>{children}</main>
       </div>
-    </>
+    </RoleGate>
   );
 }
