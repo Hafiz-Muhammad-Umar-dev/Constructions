@@ -8,10 +8,12 @@ import {
   type UpdateOrganizationInput,
 } from '@cm/validation';
 import { OrganizationsService } from './organizations.service';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 
+@Roles('BUILDER')
 @Controller('organizations')
 export class OrganizationsController {
   constructor(private readonly organizationsService: OrganizationsService) {}

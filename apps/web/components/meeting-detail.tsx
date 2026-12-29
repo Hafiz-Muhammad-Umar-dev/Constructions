@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from '@cm/ui';
 import { ApiError } from '@/lib/api';
+import { Alert, LoadingState } from './ui-states';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
 import {
@@ -19,6 +20,7 @@ import {
   rejectMeeting,
   type MeetingItem,
 } from '@/lib/meetings';
+import { IconArrowLeft } from './icons';
 import { MeetingFeeButton } from './meeting-fee-button';
 
 const STATUS_VARIANT: Record<string, 'default' | 'success' | 'warning' | 'danger' | 'info'> = {
@@ -156,15 +158,15 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -197,8 +199,12 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
 
   return (
     <div className="space-y-6">
-      <Link href={basePath} className="text-sm text-emerald-700 hover:underline">
-        ← {t('back')}
+      <Link
+        href={basePath}
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      >
+        <IconArrowLeft className="h-4 w-4 rtl:rotate-180" />
+        {t('back')}
       </Link>
 
       <Card>
@@ -206,17 +212,19 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-2xl">{meeting.title ?? t('untitled')}</CardTitle>
+                <h1 className="font-display text-3xl leading-tight tracking-tight text-ink md:text-4xl">
+                  {meeting.title ?? t('untitled')}
+                </h1>
                 <Badge variant={STATUS_VARIANT[meeting.status] ?? 'default'}>
                   {tStatus(meeting.status)}
                 </Badge>
               </div>
-              <p className="text-sm text-slate-600">{counterpart}</p>
+              <p className="text-sm text-ink-muted">{counterpart}</p>
             </div>
             {meeting.conversationId ? (
               <Link
                 href={`${messagesBase}/${meeting.conversationId}`}
-                className="text-sm font-medium text-emerald-700 hover:underline"
+                className="text-sm font-medium text-brand-700 hover:underline"
               >
                 {t('conversationLink')}
               </Link>
@@ -225,9 +233,9 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-3 text-sm sm:grid-cols-2">
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs text-slate-500">{t('scheduledLabel')}</p>
-              <p className="font-medium text-slate-900">
+            <div className="rounded-xl bg-sand-50 p-4 ring-1 ring-inset ring-sand-200">
+              <p className="text-xs text-ink-muted">{t('scheduledLabel')}</p>
+              <p className="font-medium text-ink">
                 {meeting.scheduledStartAt && meeting.scheduledEndAt
                   ? `${formatDateTimePKT(meeting.scheduledStartAt)} – ${formatDateTimePKT(meeting.scheduledEndAt)}`
                   : meeting.scheduledStartAt
@@ -235,15 +243,15 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
                     : t('noSchedule')}
               </p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs text-slate-500">{t('participantsTitle')}</p>
-              <p className="font-medium text-slate-900">
+            <div className="rounded-xl bg-sand-50 p-4 ring-1 ring-inset ring-sand-200">
+              <p className="text-xs text-ink-muted">{t('participantsTitle')}</p>
+              <p className="font-medium text-ink">
                 {meeting.participants.map((participant) => participant.fullName).join(', ')}
               </p>
             </div>
           </div>
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <Alert variant="error">{error}</Alert> : null}
 
           <div className="flex flex-wrap gap-2">
             {isProvider && meeting.status === 'REQUESTED' ? (
@@ -356,13 +364,13 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
         </CardHeader>
         <CardContent className="space-y-3">
           {meeting.slots.length === 0 ? (
-            <p className="text-sm text-slate-600">{t('slotsEmpty')}</p>
+            <p className="text-sm text-ink-muted">{t('slotsEmpty')}</p>
           ) : (
             <div className="space-y-2">
               {meeting.slots.map((slot) => (
                 <label
                   key={slot.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 p-3 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-sand-200 p-3 text-sm"
                 >
                   <span className="flex items-center gap-2">
                     {isProvider &&
@@ -386,8 +394,8 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
           )}
 
           {canAddSlots ? (
-            <div className="space-y-2 rounded-md bg-slate-50 p-3">
-              <p className="text-sm font-medium text-slate-900">{t('addSlotTitle')}</p>
+            <div className="space-y-2 rounded-md bg-sand-50 p-3">
+              <p className="text-sm font-medium text-ink">{t('addSlotTitle')}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="space-y-1">
                   <Label htmlFor="slot-start">{t('addSlotStart')}</Label>
@@ -427,13 +435,13 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
         </CardHeader>
         <CardContent>
           {meeting.events.length === 0 ? (
-            <p className="text-sm text-slate-600">{t('timelineEmpty')}</p>
+            <p className="text-sm text-ink-muted">{t('timelineEmpty')}</p>
           ) : (
-            <ul className="space-y-2 text-sm text-slate-700">
+            <ul className="space-y-2 text-sm text-ink">
               {meeting.events.map((event) => (
                 <li
                   key={event.id}
-                  className="flex flex-wrap justify-between gap-2 border-b border-slate-100 pb-2 last:border-0"
+                  className="flex flex-wrap justify-between gap-2 border-b border-sand-100 pb-2 last:border-0"
                 >
                   <span>
                     {event.toStatus
@@ -441,7 +449,7 @@ export function MeetingDetail({ meetingId, basePath }: { meetingId: string; base
                       : (event.reason ?? t('timelineUpdate'))}
                     {event.actorName ? ` · ${event.actorName}` : ''}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-ink-muted">
                     {formatDateTimePKT(event.createdAt)}
                   </span>
                 </li>

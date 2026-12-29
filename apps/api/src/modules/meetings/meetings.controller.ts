@@ -11,15 +11,18 @@ import {
   type MeetingListQueryInput,
   type MeetingReasonInput,
 } from '@cm/validation';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/request.decorators';
 import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { MeetingsService } from './meetings.service';
 
+@Roles('CUSTOMER', 'BUILDER')
 @Controller('meetings')
 export class MeetingsController {
   constructor(private readonly meetingsService: MeetingsService) {}
 
+  @Roles('CUSTOMER')
   @Post()
   create(
     @CurrentUser() user: AuthenticatedUser,

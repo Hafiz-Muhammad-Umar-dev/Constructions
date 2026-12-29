@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/placeholder-page';
+import { CustomerDashboard } from '@/components/customer-dashboard';
 
 export default function DashboardPage() {
-  return <PlaceholderPage titleKey="customerDashboard" />;
+  return <CustomerDashboard />;
 }

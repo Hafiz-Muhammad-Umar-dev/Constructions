@@ -17,6 +17,7 @@ import {
   Select,
   Textarea,
 } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatPKR } from '@/lib/format';
@@ -293,15 +294,15 @@ export function PortfolioManager() {
   }
 
   if (loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -325,13 +326,10 @@ export function PortfolioManager() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-          <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-        </div>
+        <PageHeader title={t('title')} description={t('subtitle')} />
         <Link
           href={`/builders/${selectedProfile.id}`}
-          className="text-sm font-medium text-emerald-700 hover:underline"
+          className="text-sm font-medium text-brand-700 hover:underline"
         >
           {t('viewPublic')}
         </Link>
@@ -353,24 +351,24 @@ export function PortfolioManager() {
           </Select>
         </div>
       ) : (
-        <p className="text-sm text-slate-500">{selectedProfile.organization.name}</p>
+        <p className="text-sm text-ink-muted">{selectedProfile.organization.name}</p>
       )}
 
       {!canManage ? (
         <Card>
-          <CardContent className="p-6 text-sm text-slate-600">{t('readOnly')}</CardContent>
+          <CardContent className="p-6 text-sm text-ink-muted">{t('readOnly')}</CardContent>
         </Card>
       ) : (
         <>
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
+          {error ? <Alert variant="error">{error}</Alert> : null}
+          {success ? <p className="text-sm text-brand-700">{success}</p> : null}
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-slate-900">{t('projectsTitle')}</h2>
+            <h2 className="text-lg font-semibold text-ink">{t('projectsTitle')}</h2>
             {projectsLoading ? (
-              <p className="text-sm text-slate-500">{t('loadingProjects')}</p>
+              <p className="text-sm text-ink-muted">{t('loadingProjects')}</p>
             ) : projects.length === 0 ? (
-              <p className="text-sm text-slate-600">{t('empty')}</p>
+              <p className="text-sm text-ink-muted">{t('empty')}</p>
             ) : (
               <div className="space-y-3">
                 {projects.map((project) => {
@@ -390,13 +388,13 @@ export function PortfolioManager() {
                       <CardContent className="flex flex-wrap items-start justify-between gap-3 p-4">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-semibold text-slate-900">{project.title}</h3>
+                            <h3 className="font-semibold text-ink">{project.title}</h3>
                             <Badge variant={STATUS_VARIANTS[projectStatus]}>
                               {statusLabels[projectStatus]}
                             </Badge>
                           </div>
                           {meta.length > 0 ? (
-                            <p className="text-xs text-slate-500">{meta.join(' · ')}</p>
+                            <p className="text-xs text-ink-muted">{meta.join(' · ')}</p>
                           ) : null}
                         </div>
                         <div className="flex gap-2">
@@ -549,7 +547,7 @@ export function PortfolioManager() {
                       {media.map((row) => (
                         <div
                           key={row.key}
-                          className="grid gap-2 rounded-md border border-slate-200 p-2 md:grid-cols-[140px_1fr_1fr_auto]"
+                          className="grid gap-2 rounded-md border border-sand-200 p-2 md:grid-cols-[140px_1fr_1fr_auto]"
                         >
                           <Select
                             aria-label={t('mediaType')}

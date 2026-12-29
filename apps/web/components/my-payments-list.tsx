@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, Button, Card, CardContent } from '@cm/ui';
+import { Badge, Button, Card, CardContent, buttonVariants } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT, formatPKR } from '@/lib/format';
 import { getMyPaymentTransactions, type PaymentTransactionListResponse } from '@/lib/payments';
+import { IconCreditCard } from './icons';
+import { Alert, EmptyState, LoadingState, PageHeader } from './ui-states';
 
 const STATUS_VARIANT: Record<string, 'default' | 'success' | 'warning' | 'danger' | 'info'> = {
   PENDING: 'warning',
@@ -64,15 +66,20 @@ export function MyPaymentsList() {
   }, [token, tokenLoaded, page]);
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return (
+      <div className="space-y-8">
+        <PageHeader title={t('title')} description={t('subtitle')} />
+        <LoadingState label={t('loading')} />
+      </div>
+    );
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -83,18 +90,13 @@ export function MyPaymentsList() {
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
       {data && data.items.length === 0 ? (
-        <Card>
-          <CardContent className="p-6 text-sm text-slate-600">{t('empty')}</CardContent>
-        </Card>
+        <EmptyState icon={<IconCreditCard className="h-5 w-5" />} title={t('empty')} />
       ) : null}
 
       {data && data.items.length > 0 ? (
@@ -102,34 +104,47 @@ export function MyPaymentsList() {
           <div className="space-y-3">
             {data.items.map((transaction) => (
               <Card key={transaction.id}>
-                <CardContent className="space-y-2 p-4 text-sm text-slate-700">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-base font-semibold text-slate-900">
-                      {formatAmount(transaction.amount, transaction.currency)}
-                    </span>
-                    <Badge variant={STATUS_VARIANT[transaction.status] ?? 'default'}>
-                      {tStatus(transaction.status)}
-                    </Badge>
+                <CardContent className="flex flex-col gap-4 p-5 md:flex-row md:items-start md:gap-5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100">
+                    <IconCreditCard className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-2 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display text-2xl leading-none text-ink">
+                        {formatAmount(transaction.amount, transaction.currency)}
+                      </span>
+                      <Badge variant={STATUS_VARIANT[transaction.status] ?? 'default'}>
+                        {tStatus(transaction.status)}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap gap-x-6 gap-y-1 text-ink-muted">
+                      {transaction.policy ? (
+                        <span>
+                          {t('policyLabel')}:{' '}
+                          <strong className="font-medium text-ink">
+                            {transaction.policy.name}
+                          </strong>
+                        </span>
+                      ) : null}
+                      {transaction.meeting ? (
+                        <span>
+                          {t('meetingLabel')}:{' '}
+                          <strong className="font-medium text-ink">
+                            {transaction.meeting.title ?? transaction.meeting.id}
+                          </strong>
+                        </span>
+                      ) : null}
+                    </div>
+                    {transaction.refundedAmount > 0 ? (
+                      <p className="text-xs text-ink-muted">
+                        {t('refundedLabel')}:{' '}
+                        {formatAmount(transaction.refundedAmount, transaction.currency)}
+                      </p>
+                    ) : null}
+                    <p className="text-xs text-ink-muted">
+                      {t('createdLabel')}: {formatDateTimePKT(transaction.createdAt)}
+                    </p>
                   </div>
-                  {transaction.policy ? (
-                    <p className="text-slate-600">
-                      {t('policyLabel')}: {transaction.policy.name}
-                    </p>
-                  ) : null}
-                  {transaction.meeting ? (
-                    <p className="text-slate-600">
-                      {t('meetingLabel')}: {transaction.meeting.title ?? transaction.meeting.id}
-                    </p>
-                  ) : null}
-                  {transaction.refundedAmount > 0 ? (
-                    <p className="text-xs text-slate-500">
-                      {t('refundedLabel')}:{' '}
-                      {formatAmount(transaction.refundedAmount, transaction.currency)}
-                    </p>
-                  ) : null}
-                  <p className="text-xs text-slate-500">
-                    {t('createdLabel')}: {formatDateTimePKT(transaction.createdAt)}
-                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -145,7 +160,7 @@ export function MyPaymentsList() {
               >
                 {t('previous')}
               </Button>
-              <span className="text-slate-600">
+              <span className="font-medium text-ink-muted">
                 {page} / {totalPages}
               </span>
               <Button

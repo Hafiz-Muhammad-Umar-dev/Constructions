@@ -16,3 +16,11 @@ export function formatDateTimePKT(date: Date | string): string {
     timeStyle: 'short',
   }).format(value);
 }
+
+export function formatDatePKT(date: Date | string): string {
+  const value = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat('en-PK', {
+    timeZone: 'Asia/Karachi',
+    dateStyle: 'medium',
+  }).format(value);
+}

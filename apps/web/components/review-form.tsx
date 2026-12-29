@@ -1,18 +1,34 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Button, Label, Select, Textarea } from '@cm/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Label,
+  Select,
+  Textarea,
+  buttonVariants,
+} from '@cm/ui';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import type { ReviewMine } from '@/lib/marketplace';
+import { Alert } from './ui-states';
+import { useSession } from './session-provider';
 
 const RATING_OPTIONS = [5, 4, 3, 2, 1];
 
 export function ReviewForm({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('marketplace.review');
+  const tNav = useTranslations('nav');
   const router = useRouter();
+  const { user, loading: sessionLoading } = useSession();
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [myReview, setMyReview] = useState<ReviewMine | null>(null);
@@ -101,57 +117,82 @@ export function ReviewForm({ providerProfileId }: { providerProfileId: string })
     }
   }
 
-  if (loading) return <p className="text-sm text-slate-500">{t('loading')}</p>;
-  if (!token) return <p className="text-sm text-slate-600">{t('signInPrompt')}</p>;
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
+  if (loading) {
+    return (
+      <div className="flex items-center gap-3 rounded-2xl border border-sand-200 bg-white px-5 py-8 text-sm font-medium text-ink-muted">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-sand-300 border-t-brand-700" />
+        {t('loading')}
+      </div>
+    );
+  }
+  if (!token) {
+    return (
+      <Card>
+        <CardContent className="space-y-3 p-6 text-sm leading-relaxed text-ink-muted">
+          <p>{t('signInPrompt')}</p>
+          <Link href="/sign-in" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            {tNav('signIn')}
+          </Link>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
-    <form
-      className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        void submit();
-      }}
-    >
-      <h3 className="text-base font-semibold text-slate-900">
-        {myReview ? t('editTitle') : t('createTitle')}
-      </h3>
-      <div className="space-y-1.5">
-        <Label htmlFor="review-rating">{t('ratingLabel')}</Label>
-        <Select
-          id="review-rating"
-          value={rating}
-          onChange={(event) => setRating(Number(event.target.value))}
-          className="max-w-32"
+    <Card>
+      <CardHeader className="pb-4">
+        <CardTitle>{myReview ? t('editTitle') : t('createTitle')}</CardTitle>
+        <CardDescription>{t('commentPlaceholder')}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form
+          className="space-y-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}
         >
-          {RATING_OPTIONS.map((value) => (
-            <option key={value} value={value}>
-              {value} / 5
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="review-comment">{t('commentLabel')}</Label>
-        <Textarea
-          id="review-comment"
-          value={comment}
-          maxLength={2000}
-          placeholder={t('commentPlaceholder')}
-          onChange={(event) => setComment(event.target.value)}
-        />
-      </div>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
-      {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={busy}>
-          {myReview ? t('update') : t('submit')}
-        </Button>
-        {myReview ? (
-          <Button type="button" variant="outline" disabled={busy} onClick={() => void remove()}>
-            {t('delete')}
-          </Button>
-        ) : null}
-      </div>
-    </form>
+          <div className="space-y-1.5">
+            <Label htmlFor="review-rating">{t('ratingLabel')}</Label>
+            <Select
+              id="review-rating"
+              value={rating}
+              onChange={(event) => setRating(Number(event.target.value))}
+              className="max-w-36"
+            >
+              {RATING_OPTIONS.map((value) => (
+                <option key={value} value={value}>
+                  {value} / 5
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="review-comment">{t('commentLabel')}</Label>
+            <Textarea
+              id="review-comment"
+              value={comment}
+              maxLength={2000}
+              placeholder={t('commentPlaceholder')}
+              onChange={(event) => setComment(event.target.value)}
+            />
+          </div>
+          {error ? <Alert variant="error">{error}</Alert> : null}
+          {success ? <Alert variant="success">{success}</Alert> : null}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={busy}>
+              {myReview ? t('update') : t('submit')}
+            </Button>
+            {myReview ? (
+              <Button type="button" variant="outline" disabled={busy} onClick={() => void remove()}>
+                {t('delete')}
+              </Button>
+            ) : null}
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

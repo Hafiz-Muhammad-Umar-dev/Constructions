@@ -62,7 +62,7 @@ export function MeetingFeeButton({ meetingId }: { meetingId: string }) {
       <Button size="sm" variant="outline" disabled={busy} onClick={() => void pay()}>
         {busy ? t('working') : t('button')}
       </Button>
-      {message ? <p className="text-xs text-emerald-700">{message}</p> : null}
+      {message ? <p className="text-xs text-brand-700">{message}</p> : null}
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </div>
   );

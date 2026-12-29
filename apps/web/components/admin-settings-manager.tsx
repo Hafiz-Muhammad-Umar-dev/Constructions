@@ -16,6 +16,7 @@ import {
   Select,
   Textarea,
 } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
@@ -236,15 +237,15 @@ export function AdminSettingsManager() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -254,35 +255,32 @@ export function AdminSettingsManager() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
-      {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
+      {success ? <p className="text-sm text-brand-700">{success}</p> : null}
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">{t('policiesTitle')}</h2>
+        <h2 className="text-lg font-semibold text-ink">{t('policiesTitle')}</h2>
         {policies.length === 0 ? (
           <Card>
-            <CardContent className="p-6 text-sm text-slate-600">{t('policiesEmpty')}</CardContent>
+            <CardContent className="p-6 text-sm text-ink-muted">{t('policiesEmpty')}</CardContent>
           </Card>
         ) : (
           <div className="space-y-3">
             {policies.map((policy) => (
               <Card key={policy.id}>
-                <CardContent className="space-y-2 p-4 text-sm text-slate-700">
+                <CardContent className="space-y-2 p-4 text-sm text-ink">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-slate-900">{policy.name}</span>
+                        <span className="font-semibold text-ink">{policy.name}</span>
                         <Badge variant={policy.active ? 'success' : 'default'}>
                           {policy.active ? t('policyActive') : t('policyInactive')}
                         </Badge>
                       </div>
                       {policy.description ? (
-                        <p className="text-slate-600">{policy.description}</p>
+                        <p className="text-ink-muted">{policy.description}</p>
                       ) : null}
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -312,11 +310,11 @@ export function AdminSettingsManager() {
                       </Button>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     {policy.feeType} · {policy.feeValue} {policy.currency} · {t('triggerLabel')}:{' '}
                     {policy.trigger} · {policy.scope}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     {policy.effectiveFrom
                       ? `${t('effectiveFromLabel')}: ${formatDateTimePKT(policy.effectiveFrom)}`
                       : ''}
@@ -419,7 +417,7 @@ export function AdminSettingsManager() {
                     onChange={(event) => setEffectiveTo(event.target.value)}
                   />
                 </div>
-                <label className="flex items-center gap-2 self-end pb-2 text-sm text-slate-700">
+                <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink">
                   <input
                     type="checkbox"
                     checked={active}
@@ -459,7 +457,7 @@ export function AdminSettingsManager() {
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-slate-900">{t('settingsTitle')}</h2>
+          <h2 className="text-lg font-semibold text-ink">{t('settingsTitle')}</h2>
           <Button size="sm" variant="outline" disabled={busy !== null} onClick={startNewSetting}>
             {t('newSetting')}
           </Button>
@@ -467,20 +465,20 @@ export function AdminSettingsManager() {
 
         {settings.length === 0 ? (
           <Card>
-            <CardContent className="p-6 text-sm text-slate-600">{t('settingsEmpty')}</CardContent>
+            <CardContent className="p-6 text-sm text-ink-muted">{t('settingsEmpty')}</CardContent>
           </Card>
         ) : (
           <div className="space-y-3">
             {settings.map((setting) => (
               <Card key={setting.id}>
-                <CardContent className="flex flex-wrap items-start justify-between gap-3 p-4 text-sm text-slate-700">
+                <CardContent className="flex flex-wrap items-start justify-between gap-3 p-4 text-sm text-ink">
                   <div className="space-y-1">
-                    <p className="font-mono text-sm font-semibold text-slate-900">{setting.key}</p>
-                    <p className="break-words text-slate-700">{setting.value}</p>
+                    <p className="font-mono text-sm font-semibold text-ink">{setting.key}</p>
+                    <p className="break-words text-ink">{setting.value}</p>
                     {setting.description ? (
-                      <p className="text-xs text-slate-500">{setting.description}</p>
+                      <p className="text-xs text-ink-muted">{setting.description}</p>
                     ) : null}
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-ink-muted">
                       {t('updatedAtLabel')}: {formatDateTimePKT(setting.updatedAt)}
                       {setting.updatedBy ? ` · ${setting.updatedBy.email}` : ''}
                     </p>

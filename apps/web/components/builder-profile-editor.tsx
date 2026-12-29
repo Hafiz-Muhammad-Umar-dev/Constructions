@@ -15,6 +15,7 @@ import {
   Select,
   Textarea,
 } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import type { CatalogLocation, ProviderDetail, ProviderMine, Specialty } from '@/lib/marketplace';
@@ -149,11 +150,11 @@ export function BuilderProfileEditor() {
     }
   }
 
-  if (loading) return <p className="text-sm text-slate-500">{t('loading')}</p>;
+  if (loading) return <LoadingState label={t('loading')} />;
   if (!token)
     return (
       <Card>
-        <CardContent className="p-6 text-sm text-slate-600">{t('signInRequired')}</CardContent>
+        <CardContent className="p-6 text-sm text-ink-muted">{t('signInRequired')}</CardContent>
       </Card>
     );
   if (profiles.length === 0) {
@@ -172,10 +173,7 @@ export function BuilderProfileEditor() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
       <Card>
         <CardHeader>
@@ -286,7 +284,7 @@ export function BuilderProfileEditor() {
                 {specialties.map((specialty) => (
                   <label
                     key={specialty.id}
-                    className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="flex items-center gap-2 rounded-md border border-sand-200 bg-white px-3 py-2 text-sm"
                   >
                     <input
                       type="checkbox"
@@ -300,7 +298,7 @@ export function BuilderProfileEditor() {
               </div>
             </div>
 
-            {error ? <p className="text-sm text-red-600">{error}</p> : null}
+            {error ? <Alert variant="error">{error}</Alert> : null}
             {success ? (
               <Badge variant="success" className="px-3 py-1">
                 {success}

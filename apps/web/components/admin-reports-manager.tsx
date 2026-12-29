@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Select } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
@@ -108,15 +109,15 @@ export function AdminReportsManager() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -126,20 +127,17 @@ export function AdminReportsManager() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-ink">
             {t('reportsTitle')} ({totalReports})
           </h2>
           <div className="w-48 space-y-1">
-            <label htmlFor="report-status-filter" className="text-xs text-slate-500">
+            <label htmlFor="report-status-filter" className="text-xs text-ink-muted">
               {t('filterLabel')}
             </label>
             <Select
@@ -157,7 +155,7 @@ export function AdminReportsManager() {
 
         {reports.length === 0 ? (
           <Card>
-            <CardContent className="p-6 text-sm text-slate-600">{t('reportsEmpty')}</CardContent>
+            <CardContent className="p-6 text-sm text-ink-muted">{t('reportsEmpty')}</CardContent>
           </Card>
         ) : (
           <div className="space-y-3">
@@ -173,11 +171,11 @@ export function AdminReportsManager() {
                     </Badge>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm text-slate-700">
+                <CardContent className="space-y-2 text-sm text-ink">
                   <p>
                     {t('targetLabel')}: {report.targetType} · {report.targetId}
                   </p>
-                  <p className="text-slate-600">
+                  <p className="text-ink-muted">
                     {t('reporterLabel')}: {report.reporter.fullName} ({report.reporter.email})
                   </p>
                   {report.details ? (
@@ -185,9 +183,9 @@ export function AdminReportsManager() {
                       {t('detailsLabel')}: {report.details}
                     </p>
                   ) : null}
-                  <p className="text-xs text-slate-500">{formatDateTimePKT(report.createdAt)}</p>
+                  <p className="text-xs text-ink-muted">{formatDateTimePKT(report.createdAt)}</p>
                   {report.resolutionNote ? (
-                    <p className="rounded-md bg-slate-50 p-2 text-xs text-slate-600">
+                    <p className="rounded-md bg-sand-50 p-2 text-xs text-ink-muted">
                       {t('resolutionNoteLabel')}: {report.resolutionNote}
                     </p>
                   ) : null}
@@ -218,20 +216,20 @@ export function AdminReportsManager() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold text-ink">
           {t('eventsTitle')} ({totalEvents})
         </h2>
         {events.length === 0 ? (
           <Card>
-            <CardContent className="p-6 text-sm text-slate-600">{t('eventsEmpty')}</CardContent>
+            <CardContent className="p-6 text-sm text-ink-muted">{t('eventsEmpty')}</CardContent>
           </Card>
         ) : (
           <div className="space-y-3">
             {events.map((event) => (
               <Card key={event.id}>
-                <CardContent className="space-y-2 p-4 text-sm text-slate-700">
+                <CardContent className="space-y-2 p-4 text-sm text-ink">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-medium text-slate-900">
+                    <span className="font-medium text-ink">
                       {t('eventTypeLabel')}: {event.eventType}
                       {event.matchedPattern ? ` (${event.matchedPattern})` : ''}
                     </span>
@@ -240,16 +238,16 @@ export function AdminReportsManager() {
                     </Badge>
                   </div>
                   {event.actor ? (
-                    <p className="text-slate-600">
+                    <p className="text-ink-muted">
                       {t('actorLabel')}: {event.actor.fullName} ({event.actor.email})
                     </p>
                   ) : null}
                   {event.message ? (
-                    <p className="rounded-md bg-slate-50 p-2 text-xs text-slate-700">
+                    <p className="rounded-md bg-sand-50 p-2 text-xs text-ink">
                       {t('messageLabel')}: {event.message.body}
                     </p>
                   ) : null}
-                  <p className="text-xs text-slate-500">{formatDateTimePKT(event.createdAt)}</p>
+                  <p className="text-xs text-ink-muted">{formatDateTimePKT(event.createdAt)}</p>
                 </CardContent>
               </Card>
             ))}

@@ -7,10 +7,12 @@ import { Button, Input, Label } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { requestMeeting } from '@/lib/meetings';
+import { useSession } from './session-provider';
 
 export function RequestMeetingButton({ providerProfileId }: { providerProfileId: string }) {
   const t = useTranslations('meetings.request');
   const router = useRouter();
+  const { user, loading: sessionLoading } = useSession();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [title, setTitle] = useState('');
@@ -45,9 +47,12 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
     }
   }
 
+  if (sessionLoading) return null;
+  if (user && !user.roles.includes('CUSTOMER')) return null;
+
   if (!open) {
     return (
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="outline" className="w-full" onClick={() => setOpen(true)}>
         {t('button')}
       </Button>
     );
@@ -55,7 +60,7 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
 
   return (
     <form
-      className="w-full max-w-md space-y-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm"
+      className="w-full space-y-3 rounded-2xl border border-sand-200 bg-white p-4 shadow-sm"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
@@ -71,7 +76,7 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
           onChange={(event) => setTitle(event.target.value)}
         />
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-3">
         <div className="space-y-1">
           <Label htmlFor="meeting-start">{t('startLabel')}</Label>
           <Input

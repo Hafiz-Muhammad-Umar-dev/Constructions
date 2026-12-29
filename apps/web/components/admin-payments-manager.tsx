@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, Button, Card, CardContent, Select } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT, formatPKR } from '@/lib/format';
@@ -115,15 +116,15 @@ export function AdminPaymentsManager() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -134,12 +135,9 @@ export function AdminPaymentsManager() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-          <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-        </div>
+        <PageHeader title={t('title')} description={t('subtitle')} />
         <div className="w-52 space-y-1">
-          <label htmlFor="payment-status-filter" className="text-xs text-slate-500">
+          <label htmlFor="payment-status-filter" className="text-xs text-ink-muted">
             {t('filterLabel')}
           </label>
           <Select
@@ -157,11 +155,11 @@ export function AdminPaymentsManager() {
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
       {data && data.items.length === 0 ? (
         <Card>
-          <CardContent className="p-6 text-sm text-slate-600">{t('empty')}</CardContent>
+          <CardContent className="p-6 text-sm text-ink-muted">{t('empty')}</CardContent>
         </Card>
       ) : null}
 
@@ -172,11 +170,11 @@ export function AdminPaymentsManager() {
               transaction.status === 'SUCCEEDED' || transaction.status === 'PARTIALLY_REFUNDED';
             return (
               <Card key={transaction.id}>
-                <CardContent className="space-y-2 p-4 text-sm text-slate-700">
+                <CardContent className="space-y-2 p-4 text-sm text-ink">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-base font-semibold text-slate-900">
+                        <span className="text-base font-semibold text-ink">
                           {formatAmount(transaction.amount, transaction.currency)}
                         </span>
                         <Badge variant={STATUS_VARIANT[transaction.status] ?? 'default'}>
@@ -184,7 +182,7 @@ export function AdminPaymentsManager() {
                         </Badge>
                       </div>
                       {transaction.policy ? (
-                        <p className="text-slate-600">
+                        <p className="text-ink-muted">
                           {t('policyLabel')}: {transaction.policy.name}
                         </p>
                       ) : null}
@@ -201,24 +199,24 @@ export function AdminPaymentsManager() {
                     ) : null}
                   </div>
                   {transaction.meeting ? (
-                    <p className="text-slate-600">
+                    <p className="text-ink-muted">
                       {t('meetingLabel')}: {transaction.meeting.title ?? transaction.meeting.id}
                     </p>
                   ) : null}
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-ink-muted">
                     {t('userLabel')}: {transaction.userId ?? '—'}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     {t('gatewayLabel')}: {transaction.gateway} · {t('referenceLabel')}:{' '}
                     {transaction.gatewayReference ?? '—'}
                   </p>
                   {transaction.refundedAmount > 0 ? (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-muted">
                       {t('refundedLabel')}:{' '}
                       {formatAmount(transaction.refundedAmount, transaction.currency)}
                     </p>
                   ) : null}
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     {t('createdLabel')}: {formatDateTimePKT(transaction.createdAt)}
                   </p>
                 </CardContent>
