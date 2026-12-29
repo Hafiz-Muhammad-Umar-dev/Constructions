@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { hasAnyRole, homePathForRoles, type UserRole } from '@cm/shared';
+import { LoadingState } from './ui-states';
 import { useSession } from './session-provider';
 
 export function RoleGate({
@@ -30,15 +31,19 @@ export function RoleGate({
   }, [loading, user, router, allowedKey]);
 
   if (loading) {
-    return <p className="py-12 text-center text-sm text-slate-500">{t('checking')}</p>;
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-3xl items-center justify-center px-4">
+        <LoadingState label={t('checking')} />
+      </div>
+    );
   }
 
-  if (!user) {
-    return <p className="py-12 text-center text-sm text-slate-500">{t('redirecting')}</p>;
-  }
-
-  if (!hasAnyRole(user.roles, allowedRoles)) {
-    return <p className="py-12 text-center text-sm text-slate-500">{t('redirecting')}</p>;
+  if (!user || !hasAnyRole(user.roles, allowedRoles)) {
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-3xl items-center justify-center px-4">
+        <LoadingState label={t('redirecting')} />
+      </div>
+    );
   }
 
   return <>{children}</>;

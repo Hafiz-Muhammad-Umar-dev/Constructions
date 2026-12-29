@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, Button, Card, CardContent, Select } from '@cm/ui';
+import { Badge, Button, Card, CardContent, Select, buttonVariants } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
 import { getMeetings, type MeetingListResponse } from '@/lib/meetings';
+import { IconCalendar, IconChevronRight, IconClock } from './icons';
+import { Alert, EmptyState, LoadingState, PageHeader } from './ui-states';
 
 const STATUS_VARIANT: Record<string, 'default' | 'success' | 'warning' | 'danger' | 'info'> = {
   REQUESTED: 'warning',
@@ -65,15 +67,20 @@ export function MeetingsList({ basePath }: { basePath: string }) {
   }, [token, tokenLoaded, page, statusFilter]);
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return (
+      <div className="space-y-8">
+        <PageHeader title={t('title')} description={t('subtitle')} />
+        <LoadingState label={t('loading')} />
+      </div>
+    );
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -96,50 +103,51 @@ export function MeetingsList({ basePath }: { basePath: string }) {
   ] as const;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-          <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-        </div>
-        <div className="w-48 space-y-1">
-          <label htmlFor="meeting-status-filter" className="text-xs text-slate-500">
-            {t('filterLabel')}
-          </label>
-          <Select
-            id="meeting-status-filter"
-            value={statusFilter}
-            onChange={(event) => {
-              setStatusFilter(event.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">{t('allStatuses')}</option>
-            {statusKeys.map((status) => (
-              <option key={status} value={status}>
-                {tStatus(status)}
-              </option>
-            ))}
-          </Select>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        title={t('title')}
+        description={t('subtitle')}
+        actions={
+          <div className="w-48 space-y-1">
+            <label htmlFor="meeting-status-filter" className="text-xs font-medium text-ink-muted">
+              {t('filterLabel')}
+            </label>
+            <Select
+              id="meeting-status-filter"
+              value={statusFilter}
+              onChange={(event) => {
+                setStatusFilter(event.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">{t('allStatuses')}</option>
+              {statusKeys.map((status) => (
+                <option key={status} value={status}>
+                  {tStatus(status)}
+                </option>
+              ))}
+            </Select>
+          </div>
+        }
+      />
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
       {data && data.items.length === 0 ? (
-        <Card>
-          <CardContent className="space-y-3 p-6 text-sm text-slate-600">
-            <p>{t('empty')}</p>
-            <Link href="/builders" className="font-medium text-emerald-700 hover:underline">
+        <EmptyState
+          icon={<IconCalendar className="h-5 w-5" />}
+          title={t('empty')}
+          action={
+            <Link href="/builders" className={buttonVariants({ variant: 'outline' })}>
               {t('browse')}
             </Link>
-          </CardContent>
-        </Card>
+          }
+        />
       ) : null}
 
       {data && data.items.length > 0 ? (
         <>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {data.items.map((meeting) => {
               const counterpart =
                 meeting.myRole === 'PROVIDER'
@@ -149,30 +157,37 @@ export function MeetingsList({ basePath }: { basePath: string }) {
                 <Link
                   key={meeting.id}
                   href={`${basePath}/${meeting.id}`}
-                  className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-300"
+                  className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-semibold text-slate-900">
-                          {meeting.title ?? t('untitled')}
-                        </h2>
-                        <Badge variant={STATUS_VARIANT[meeting.status] ?? 'default'}>
-                          {tStatus(meeting.status)}
-                        </Badge>
+                  <Card className="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-brand-200 group-hover:shadow-lift">
+                    <CardContent className="flex items-start gap-4 p-4 md:p-5">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100 transition-colors group-hover:bg-brand-800 group-hover:text-white">
+                        <IconCalendar className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="text-base font-semibold text-ink">
+                            {meeting.title ?? t('untitled')}
+                          </h2>
+                          <Badge variant={STATUS_VARIANT[meeting.status] ?? 'default'}>
+                            {tStatus(meeting.status)}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-ink-muted">
+                          {t('withLabel', { name: counterpart })}
+                        </p>
+                        <p className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                          <IconClock className="h-3.5 w-3.5 text-brand-700" />
+                          {meeting.scheduledStartAt && meeting.scheduledEndAt
+                            ? `${formatDateTimePKT(meeting.scheduledStartAt)} – ${formatDateTimePKT(meeting.scheduledEndAt)}`
+                            : meeting.scheduledStartAt
+                              ? formatDateTimePKT(meeting.scheduledStartAt)
+                              : t('noSchedule')}
+                        </p>
                       </div>
-                      <p className="text-sm text-slate-600">
-                        {t('withLabel', { name: counterpart })}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {meeting.scheduledStartAt && meeting.scheduledEndAt
-                          ? `${formatDateTimePKT(meeting.scheduledStartAt)} – ${formatDateTimePKT(meeting.scheduledEndAt)}`
-                          : meeting.scheduledStartAt
-                            ? formatDateTimePKT(meeting.scheduledStartAt)
-                            : t('noSchedule')}
-                      </p>
-                    </div>
-                  </div>
+                      <IconChevronRight className="mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand-700 rtl:rotate-180" />
+                    </CardContent>
+                  </Card>
                 </Link>
               );
             })}
@@ -188,7 +203,7 @@ export function MeetingsList({ basePath }: { basePath: string }) {
               >
                 {t('previous')}
               </Button>
-              <span className="text-slate-600">
+              <span className="font-medium text-ink-muted">
                 {page} / {totalPages}
               </span>
               <Button

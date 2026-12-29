@@ -1,36 +1,35 @@
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { RoleGate } from '@/components/role-gate';
+import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { WorkspaceNav } from '@/components/workspace-nav';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
-  const links = [
-    { href: '/admin/reports', label: 'Reports' },
-    { href: '/admin/verification', label: 'Verification' },
-    { href: '/admin/payments', label: 'Payments' },
-    { href: '/admin/settings', label: 'Settings' },
-  ];
 
   return (
     <RoleGate allowedRoles={['ADMIN']}>
-      <SiteHeader />
-      <div className="mx-auto w-full max-w-6xl px-4 py-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-700">
-          {t('admin')}
-        </p>
-        <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-sm">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-1.5 text-slate-600 hover:bg-white hover:text-emerald-700"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <main>{children}</main>
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6 lg:px-8">
+            <WorkspaceNav
+              label={t('adminConsole')}
+              links={[
+                { href: '/admin/reports', label: t('reports'), icon: 'reports' },
+                {
+                  href: '/admin/verification',
+                  label: t('verification'),
+                  icon: 'verification',
+                },
+                { href: '/admin/payments', label: t('payments'), icon: 'payments' },
+                { href: '/admin/settings', label: t('settings'), icon: 'settings' },
+              ]}
+            />
+            {children}
+          </div>
+        </main>
+        <SiteFooter />
       </div>
     </RoleGate>
   );

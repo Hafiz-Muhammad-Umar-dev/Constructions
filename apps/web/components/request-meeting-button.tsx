@@ -52,7 +52,7 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
 
   if (!open) {
     return (
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="outline" className="w-full" onClick={() => setOpen(true)}>
         {t('button')}
       </Button>
     );
@@ -60,7 +60,7 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
 
   return (
     <form
-      className="w-full max-w-md space-y-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm"
+      className="w-full space-y-3 rounded-2xl border border-sand-200 bg-white p-4 shadow-sm"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
@@ -76,7 +76,7 @@ export function RequestMeetingButton({ providerProfileId }: { providerProfileId:
           onChange={(event) => setTitle(event.target.value)}
         />
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-3">
         <div className="space-y-1">
           <Label htmlFor="meeting-start">{t('startLabel')}</Label>
           <Input

@@ -38,11 +38,15 @@ const publicProviderInclude = {
   },
   projects: {
     where: { status: 'PUBLISHED' },
-    select: { title: true },
+    select: { title: true, completedAt: true },
   },
 } satisfies Prisma.ProviderProfileInclude;
 
 type ProviderRecord = Prisma.ProviderProfileGetPayload<{ include: typeof publicProviderInclude }>;
+
+function completedProjectsCount(projects: { completedAt: Date | null }[]): number {
+  return projects.filter((project) => project.completedAt !== null).length;
+}
 
 @Injectable()
 export class ProvidersService {
@@ -165,7 +169,7 @@ export class ProvidersService {
       bio: provider.bio,
       verificationStatus: provider.verificationStatus,
       yearsOfExperience: provider.yearsOfExperience,
-      completedProjectsCount: provider.completedProjectsCount,
+      completedProjectsCount: completedProjectsCount(provider.projects),
       createdAt: provider.createdAt,
       updatedAt: provider.updatedAt,
       organization: {
@@ -225,9 +229,12 @@ export class ProvidersService {
         },
         _count: {
           select: {
-            projects: { where: { status: 'PUBLISHED' } },
             reviews: { where: { status: 'PUBLISHED' } },
           },
+        },
+        projects: {
+          where: { status: 'PUBLISHED' },
+          select: { completedAt: true },
         },
       },
       orderBy: { createdAt: 'desc' },
@@ -246,7 +253,7 @@ export class ProvidersService {
         bio: profile.bio,
         verificationStatus: profile.verificationStatus,
         yearsOfExperience: profile.yearsOfExperience,
-        completedProjectsCount: profile.completedProjectsCount,
+        completedProjectsCount: completedProjectsCount(profile.projects),
         createdAt: profile.createdAt,
         updatedAt: profile.updatedAt,
         organization: {
@@ -257,7 +264,7 @@ export class ProvidersService {
         },
         location: profile.location,
         specialties: profile.specialties.map((entry) => entry.specialty),
-        publishedProjectsCount: profile._count.projects,
+        publishedProjectsCount: profile.projects.length,
         rating: { average: rating.average, count: rating.count },
         myRole: role,
         canManage: role === 'OWNER' || role === 'ADMIN',
@@ -372,7 +379,7 @@ export class ProvidersService {
       bio: provider.bio,
       verificationStatus: provider.verificationStatus,
       yearsOfExperience: provider.yearsOfExperience,
-      completedProjectsCount: provider.completedProjectsCount,
+      completedProjectsCount: completedProjectsCount(provider.projects),
       createdAt: provider.createdAt,
       updatedAt: provider.updatedAt,
       organization: {
@@ -410,14 +417,14 @@ export class ProvidersService {
         sorted.sort(
           (a, b) =>
             (b.yearsOfExperience ?? -1) - (a.yearsOfExperience ?? -1) ||
-            b.completedProjectsCount - a.completedProjectsCount ||
+            completedProjectsCount(b.projects) - completedProjectsCount(a.projects) ||
             b.createdAt.getTime() - a.createdAt.getTime(),
         );
         break;
       case 'projects':
         sorted.sort(
           (a, b) =>
-            b.completedProjectsCount - a.completedProjectsCount ||
+            completedProjectsCount(b.projects) - completedProjectsCount(a.projects) ||
             b.createdAt.getTime() - a.createdAt.getTime(),
         );
         break;

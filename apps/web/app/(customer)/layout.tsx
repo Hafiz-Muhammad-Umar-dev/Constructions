@@ -1,34 +1,32 @@
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { RoleGate } from '@/components/role-gate';
+import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { WorkspaceNav } from '@/components/workspace-nav';
 
 export default async function CustomerLayout({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
-  const links = [
-    { href: '/dashboard', label: t('dashboard') },
-    { href: '/saved', label: t('saved') },
-    { href: '/messages', label: t('messages') },
-    { href: '/meetings', label: t('meetings') },
-    { href: '/payments', label: t('payments') },
-  ];
 
   return (
     <RoleGate allowedRoles={['CUSTOMER']}>
-      <SiteHeader />
-      <div className="mx-auto w-full max-w-6xl px-4 py-8">
-        <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-sm">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-1.5 text-slate-600 hover:bg-white hover:text-emerald-700"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <main>{children}</main>
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6 lg:px-8">
+            <WorkspaceNav
+              label={t('customerWorkspace')}
+              links={[
+                { href: '/dashboard', label: t('dashboard'), icon: 'dashboard' },
+                { href: '/saved', label: t('saved'), icon: 'saved' },
+                { href: '/messages', label: t('messages'), icon: 'messages' },
+                { href: '/meetings', label: t('meetings'), icon: 'meetings' },
+                { href: '/payments', label: t('payments'), icon: 'payments' },
+              ]}
+            />
+            {children}
+          </div>
+        </main>
+        <SiteFooter />
       </div>
     </RoleGate>
   );

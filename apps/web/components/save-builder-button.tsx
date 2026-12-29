@@ -69,10 +69,10 @@ export function SaveBuilderButton({ providerProfileId }: { providerProfileId: st
   if (user && !user.roles.includes('CUSTOMER')) return null;
 
   return (
-    <div className="space-y-1">
+    <div className="w-full space-y-1">
       <Button
         variant={saved ? 'outline' : 'default'}
-        size="sm"
+        className="w-full"
         disabled={loading || busy}
         onClick={() => void toggle()}
       >

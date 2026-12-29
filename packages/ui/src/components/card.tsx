@@ -4,10 +4,7 @@ import { cn } from '../lib/utils';
 export function Card({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      className={cn(
-        'rounded-xl border border-slate-200 bg-white text-slate-900 shadow-sm',
-        className,
-      )}
+      className={cn('rounded-2xl border border-sand-200 bg-white text-ink shadow-card', className)}
       {...props}
     />
   );
@@ -19,12 +16,15 @@ export function CardHeader({ className, ...props }: React.ComponentProps<'div'>)
 
 export function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
   return (
-    <h3 className={cn('text-lg font-semibold leading-none tracking-tight', className)} {...props} />
+    <h3
+      className={cn('text-lg font-semibold leading-snug tracking-tight text-ink', className)}
+      {...props}
+    />
   );
 }
 
 export function CardDescription({ className, ...props }: React.ComponentProps<'p'>) {
-  return <p className={cn('text-sm text-slate-500', className)} {...props} />;
+  return <p className={cn('text-sm leading-relaxed text-ink-muted', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.ComponentProps<'div'>) {

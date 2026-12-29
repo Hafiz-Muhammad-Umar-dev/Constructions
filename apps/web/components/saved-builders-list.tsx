@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Button, Card, CardContent } from '@cm/ui';
+import { Button, Card, CardContent, buttonVariants } from '@cm/ui';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
@@ -12,7 +12,9 @@ import {
   removeSavedBuilder,
   type SavedBuildersResponse,
 } from '@/lib/marketplace';
+import { IconBookmark, IconTrash } from './icons';
 import { ProviderCard } from './provider-card';
+import { Alert, EmptyState, LoadingState, PageHeader } from './ui-states';
 
 export function SavedBuildersList() {
   const t = useTranslations('marketplace.saved');
@@ -74,15 +76,20 @@ export function SavedBuildersList() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return (
+      <div className="space-y-8">
+        <PageHeader title={t('title')} description={t('subtitle')} />
+        <LoadingState label={t('loading')} />
+      </div>
+    );
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -93,39 +100,39 @@ export function SavedBuildersList() {
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
       {data && data.items.length === 0 ? (
-        <Card>
-          <CardContent className="space-y-3 p-6 text-sm text-slate-600">
-            <p>{t('empty')}</p>
-            <Link href="/builders" className="font-medium text-emerald-700 hover:underline">
+        <EmptyState
+          icon={<IconBookmark className="h-5 w-5" />}
+          title={t('empty')}
+          action={
+            <Link href="/builders" className={buttonVariants({ variant: 'outline' })}>
               {t('browse')}
             </Link>
-          </CardContent>
-        </Card>
+          }
+        />
       ) : null}
 
       {data && data.items.length > 0 ? (
         <>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {data.items.map((item) => (
-              <div key={item.provider.id} className="space-y-2">
+              <div key={item.provider.id} className="flex flex-col">
                 <ProviderCard provider={item.provider} />
-                <div className="flex items-center justify-between gap-2 px-1 text-xs text-slate-500">
+                <div className="mt-2 flex items-center justify-between gap-2 px-1 text-xs text-ink-muted">
                   <span>{t('savedOn', { date: formatDateTimePKT(item.savedAt) })}</span>
                   <Button
                     size="sm"
                     variant="ghost"
+                    className="text-red-600 hover:bg-red-50 hover:text-red-700"
                     disabled={busyId === item.provider.id}
                     onClick={() => void remove(item.provider.id)}
                   >
+                    <IconTrash className="h-3.5 w-3.5" />
                     {t('remove')}
                   </Button>
                 </div>
@@ -143,7 +150,7 @@ export function SavedBuildersList() {
               >
                 {t('previous')}
               </Button>
-              <span className="text-slate-600">
+              <span className="font-medium text-ink-muted">
                 {page} / {totalPages}
               </span>
               <Button

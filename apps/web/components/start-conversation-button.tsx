@@ -38,8 +38,8 @@ export function StartConversationButton({ providerProfileId }: { providerProfile
   if (user && !user.roles.includes('CUSTOMER')) return null;
 
   return (
-    <div className="space-y-1">
-      <Button variant="outline" disabled={busy} onClick={() => void start()}>
+    <div className="w-full space-y-1">
+      <Button variant="outline" className="w-full" disabled={busy} onClick={() => void start()}>
         {busy ? t('working') : t('button')}
       </Button>
       {error ? <p className="text-xs text-red-600">{error}</p> : null}

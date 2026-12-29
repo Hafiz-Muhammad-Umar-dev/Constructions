@@ -15,6 +15,7 @@ import {
   Label,
   Select,
 } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError, apiFetch } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
@@ -130,15 +131,15 @@ export function VerificationPanel() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -166,10 +167,7 @@ export function VerificationPanel() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('subtitle')} />
 
       <Card>
         <CardHeader>
@@ -222,7 +220,7 @@ export function VerificationPanel() {
                 void submit();
               }}
             >
-              <h2 className="text-base font-semibold text-slate-900">{t('submitTitle')}</h2>
+              <h2 className="text-base font-semibold text-ink">{t('submitTitle')}</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="verification-name">{t('nameLabel')}</Label>
@@ -247,56 +245,56 @@ export function VerificationPanel() {
                   />
                 </div>
               </div>
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
-              {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
+              {error ? <Alert variant="error">{error}</Alert> : null}
+              {success ? <p className="text-sm text-brand-700">{success}</p> : null}
               <Button type="submit" disabled={busy}>
                 {busy ? t('submitting') : t('submit')}
               </Button>
             </form>
           ) : (
             <>
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
-              {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
+              {error ? <Alert variant="error">{error}</Alert> : null}
+              {success ? <p className="text-sm text-brand-700">{success}</p> : null}
             </>
           )}
         </CardContent>
       </Card>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold text-ink">
           {t('casesTitle')} ({total})
         </h2>
         {cases.length === 0 ? (
           <Card>
-            <CardContent className="p-6 text-sm text-slate-600">{t('casesEmpty')}</CardContent>
+            <CardContent className="p-6 text-sm text-ink-muted">{t('casesEmpty')}</CardContent>
           </Card>
         ) : (
           <div className="space-y-3">
             {cases.map((item) => (
               <Card key={item.id}>
-                <CardContent className="space-y-2 p-4 text-sm text-slate-700">
+                <CardContent className="space-y-2 p-4 text-sm text-ink">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-ink">
                       {item.providerName ?? item.organization.name}
                     </span>
                     <Badge variant={CASE_STATUS_VARIANT[item.status] ?? 'default'}>
                       {tCaseStatus(item.status)}
                     </Badge>
                   </div>
-                  <p className="text-xs text-slate-500">{item.organization.name}</p>
+                  <p className="text-xs text-ink-muted">{item.organization.name}</p>
                   {item.providerReference ? (
                     <p>
                       {t('referenceLabel')}: {item.providerReference}
                     </p>
                   ) : null}
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     {t('submittedLabel')}: {formatDateTimePKT(item.submittedAt)}
                     {item.reviewedAt
                       ? ` · ${t('reviewedLabel')}: ${formatDateTimePKT(item.reviewedAt)}`
                       : ''}
                   </p>
                   {item.reviewerNote ? (
-                    <p className="rounded-md bg-slate-50 p-2 text-xs text-slate-600">
+                    <p className="rounded-md bg-sand-50 p-2 text-xs text-ink-muted">
                       {t('noteLabel')}: {item.reviewerNote}
                     </p>
                   ) : null}

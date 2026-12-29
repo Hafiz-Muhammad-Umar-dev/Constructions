@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, Button, Card, CardContent, Select } from '@cm/ui';
+import { Alert, LoadingState, PageHeader } from './ui-states';
 import { ApiError } from '@/lib/api';
 import { getStoredToken } from '@/lib/auth';
 import { formatDateTimePKT } from '@/lib/format';
@@ -89,15 +90,15 @@ export function AdminVerificationManager() {
   }
 
   if (!tokenLoaded || loading) {
-    return <p className="text-sm text-slate-500">{t('loading')}</p>;
+    return <LoadingState label={t('loading')} />;
   }
 
   if (!token) {
     return (
       <Card>
-        <CardContent className="space-y-3 p-6 text-sm text-slate-600">
+        <CardContent className="space-y-3 p-6 text-sm text-ink-muted">
           <p>{t('signInRequired')}</p>
-          <Link href="/sign-in" className="font-medium text-emerald-700 hover:underline">
+          <Link href="/sign-in" className="font-medium text-brand-700 hover:underline">
             {tNav('signIn')}
           </Link>
         </CardContent>
@@ -108,12 +109,9 @@ export function AdminVerificationManager() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
-          <p className="mt-1 text-sm text-slate-600">{t('subtitle')}</p>
-        </div>
+        <PageHeader title={t('title')} description={t('subtitle')} />
         <div className="w-48 space-y-1">
-          <label htmlFor="verification-status-filter" className="text-xs text-slate-500">
+          <label htmlFor="verification-status-filter" className="text-xs text-ink-muted">
             {t('filterLabel')}
           </label>
           <Select
@@ -129,23 +127,23 @@ export function AdminVerificationManager() {
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <Alert variant="error">{error}</Alert> : null}
 
-      <p className="text-sm text-slate-600">{total}</p>
+      <p className="text-sm text-ink-muted">{total}</p>
 
       {items.length === 0 ? (
         <Card>
-          <CardContent className="p-6 text-sm text-slate-600">{t('empty')}</CardContent>
+          <CardContent className="p-6 text-sm text-ink-muted">{t('empty')}</CardContent>
         </Card>
       ) : (
         <div className="space-y-3">
           {items.map((item) => (
             <Card key={item.id}>
-              <CardContent className="space-y-2 p-4 text-sm text-slate-700">
+              <CardContent className="space-y-2 p-4 text-sm text-ink">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="space-y-1">
-                    <p className="font-semibold text-slate-900">{item.organization.name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-semibold text-ink">{item.organization.name}</p>
+                    <p className="text-xs text-ink-muted">
                       {t('providerLabel')}:{' '}
                       {item.providerProfile?.displayName ?? item.providerName ?? '—'}
                       {item.providerProfile ? (
@@ -160,7 +158,7 @@ export function AdminVerificationManager() {
                     {tCaseStatus(item.status)}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-ink-muted">
                   {t('submittedByLabel')}: {item.submittedBy.fullName} ({item.submittedBy.email})
                 </p>
                 {item.providerReference ? (
@@ -168,14 +166,14 @@ export function AdminVerificationManager() {
                     {t('referenceLabel')}: {item.providerReference}
                   </p>
                 ) : null}
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   {t('submittedAtLabel')}: {formatDateTimePKT(item.submittedAt)}
                   {item.reviewedAt
                     ? ` · ${t('reviewedAtLabel')}: ${formatDateTimePKT(item.reviewedAt)}`
                     : ''}
                 </p>
                 {item.reviewerNote ? (
-                  <p className="rounded-md bg-slate-50 p-2 text-xs text-slate-600">
+                  <p className="rounded-md bg-sand-50 p-2 text-xs text-ink-muted">
                     {t('noteLabel')}: {item.reviewerNote}
                   </p>
                 ) : null}
